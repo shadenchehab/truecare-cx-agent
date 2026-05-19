@@ -5,7 +5,9 @@ import PatientInsights from './components/PatientInsights';
 function App() {
   const [patients, setPatients] = useState([]);
   const [selectedPatient, setSelectedPatient] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [listLoading, setListLoading] = useState(true);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const [loadError, setLoadError] = useState(null);
   const [activeView, setActiveView] = useState('patients'); // 'patients' or 'insights'
 
   useEffect(() => {
@@ -13,36 +15,46 @@ function App() {
   }, []);
 
   const fetchPatients = async () => {
+    setListLoading(true);
+    setLoadError(null);
     try {
       const response = await fetch('/api/patients');
       const data = await response.json();
       if (data.success) {
         setPatients(data.data);
-        // Auto-select first patient
         if (data.data.length > 0) {
           fetchPatientDetails(data.data[0].id);
         }
+      } else {
+        setLoadError(data.error || 'Failed to load patients');
       }
     } catch (error) {
       console.error('Error fetching patients:', error);
+      setLoadError('Failed to load patients');
     } finally {
-      setLoading(false);
+      setListLoading(false);
     }
   };
 
   const fetchPatientDetails = async (patientId) => {
-    setLoading(true);
+    setDetailLoading(true);
+    setLoadError(null);
     try {
-      const encodedId = encodeURIComponent(patientId);
-      const response = await fetch(`/api/patients/${encodedId}`);
+      const params = new URLSearchParams({ id: patientId });
+      const response = await fetch(`/api/patients?${params}`);
       const data = await response.json();
       if (data.success) {
         setSelectedPatient(data.data);
+      } else {
+        setSelectedPatient(null);
+        setLoadError(data.error || 'Failed to load patient details');
       }
     } catch (error) {
       console.error('Error fetching patient details:', error);
+      setSelectedPatient(null);
+      setLoadError('Failed to load patient details');
     } finally {
-      setLoading(false);
+      setDetailLoading(false);
     }
   };
 
@@ -88,9 +100,17 @@ function App() {
               onSelectPatient={fetchPatientDetails}
             />
             
-            {loading ? (
+            {listLoading ? (
               <div className="loading">
                 <div className="loading-spinner"></div>
+              </div>
+            ) : detailLoading ? (
+              <div className="loading">
+                <div className="loading-spinner"></div>
+              </div>
+            ) : loadError ? (
+              <div className="loading">
+                <p>{loadError}</p>
               </div>
             ) : selectedPatient ? (
               <PatientDashboard patient={selectedPatient} />

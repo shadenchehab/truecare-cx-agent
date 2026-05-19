@@ -100,7 +100,8 @@ The Plug signs in as **Adam Richardson** (`adam@demo.com` / `demo.com`) to match
 | Endpoint | Description |
 |----------|-------------|
 | `GET /api/patients` | List all patients (summary) |
-| `GET /api/patients/:id` | Get complete patient details |
+| `GET /api/patients?id=:id` | Get complete patient details (use email as id, e.g. `adam@demo.com`) |
+| `GET /api/patients/:id` | Get patient details (local dev; nested paths may 404 on Vercel) |
 | `GET /api/patients/:id/readings/:type` | Get specific readings (bloodPressure, bloodGlucose, sleep, etc.) |
 | `GET /api/patients/:id/devices` | Get connected devices |
 | `GET /api/insights` | Patient insights dashboard data |

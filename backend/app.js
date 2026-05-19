@@ -9,6 +9,20 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/api/patients', (req, res) => {
+  const { id } = req.query;
+
+  if (id) {
+    const patient = getPatientById(id);
+    if (!patient) {
+      return res.status(404).json({
+        success: false,
+        error: 'Patient not found',
+        message: `No patient found with ID: ${id}`
+      });
+    }
+    return res.json({ success: true, data: patient });
+  }
+
   const patients = getAllPatients();
   res.json({
     success: true,
