@@ -2,6 +2,9 @@ node_modules/
 frontend/dist/
 .env
 .env.*
+!.env.example
+!frontend/.env.example
+frontend/.env.local
 .DS_Store
 .vercel
 *.log

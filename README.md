@@ -78,7 +78,17 @@ This repo is configured for [Vercel](https://vercel.com) with the React frontend
 3. Leave the default settings — `vercel.json` sets the build command, output directory, and API rewrites.
 4. Click **Deploy**. Your app will be live at `https://<project>.vercel.app` with `/api/*` routed to the backend.
 
-No environment variables are required for the demo.
+No environment variables are required for the patient data API.
+
+### DevRev Plug widget
+
+The site includes the [DevRev Plug](https://devrev.ai) chat widget (same integration as the [banking demo](https://github.com/shadenchehab/banking)).
+
+1. Copy `frontend/.env.example` to `frontend/.env.local`
+2. Set `VITE_DEVREV_APP_ID` and `VITE_DEVREV_AAT` from your DevRev Plug settings (use the same values as the banking project if you share one Plug app)
+3. For **Vercel**, add the same `VITE_*` variables under Project → Settings → Environment Variables, then redeploy
+
+Optional: `VITE_DEVREV_USER_REF` (default `user@demo.com`), `VITE_DEVREV_ACCOUNT_REF` (default `demo.com`).
 
 ## API Endpoints
 
@@ -125,6 +135,7 @@ healthcare-app/
         ├── main.jsx
         ├── App.jsx
         ├── components/
+        │   ├── DevRevPlug.jsx
         │   ├── PatientDashboard.jsx
         │   ├── PatientSelector.jsx
         │   ├── ProfileCard.jsx
@@ -133,6 +144,8 @@ healthcare-app/
         │   ├── DevicesList.jsx
         │   ├── MedicalHistory.jsx
         │   └── MonitoringProtocol.jsx
+        ├── lib/
+        │   └── devrevPlug.js
         └── styles/
             └── index.css
 ```
