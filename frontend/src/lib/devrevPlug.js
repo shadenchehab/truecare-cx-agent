@@ -1,5 +1,8 @@
 const PLUG_SCRIPT_URL = 'https://plug-platform.devrev.ai/static/plug.js';
 
+const DEMO_USER_REF = 'adam@demo.com';
+const DEMO_ACCOUNT_REF = 'demo.com';
+
 function waitForPlugSdk(maxAttempts = 30) {
   return new Promise((resolve, reject) => {
     let attempts = 0;
@@ -22,7 +25,11 @@ export async function initializeDevRevPlug(shouldOpen = false) {
   if (typeof window === 'undefined') return;
 
   try {
-    const response = await fetch('/api/devrev/session');
+    const params = new URLSearchParams({
+      user_ref: DEMO_USER_REF,
+      account_ref: DEMO_ACCOUNT_REF
+    });
+    const response = await fetch(`/api/devrev/session?${params}`);
     const data = await response.json();
 
     if (!response.ok || !data.success) {

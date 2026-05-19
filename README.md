@@ -91,6 +91,8 @@ The site includes the [DevRev Plug](https://devrev.ai) chat widget. Session toke
 
 **Vercel:** Add the same two variables under **Project → Settings → Environment Variables** (all environments), then **Redeploy**.
 
+The Plug signs in as **Adam Richardson** (`adam@demo.com` / `demo.com`) to match the demo patient record.
+
 > If the Plug does not appear, open the browser console — you will see `DevRev not configured` when these env vars are missing on the server.
 
 ## API Endpoints

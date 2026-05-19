@@ -115,8 +115,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-const DEFAULT_USER_REF = 'user@demo.com';
-const DEFAULT_ACCOUNT_REF = 'demo.com';
+const DEFAULT_USER_REF = process.env.DEVREV_USER_REF || 'adam@demo.com';
+const DEFAULT_ACCOUNT_REF = process.env.DEVREV_ACCOUNT_REF || 'demo.com';
 
 app.get('/api/devrev/session', async (req, res) => {
   const appId = process.env.DEVREV_APP_ID;
