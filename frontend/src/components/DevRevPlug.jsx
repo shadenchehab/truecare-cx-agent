@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
-import { loadDevRevPlugScript } from '../lib/devrevPlug';
+import { bootDevRevPlug } from '../lib/devrevPlug';
 
 /**
- * Loads and initializes the DevRev Plug chat widget (same pattern as banking demo).
+ * Initializes DevRev Plug on every page (mounted at app root).
+ * @see https://developer.devrev.ai/sdks/web/user-identity
  */
 export default function DevRevPlug() {
   useEffect(() => {
-    loadDevRevPlugScript();
+    bootDevRevPlug();
   }, []);
 
   return null;

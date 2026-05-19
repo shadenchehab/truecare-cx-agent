@@ -2,8 +2,6 @@ import React, { useState, useEffect } from 'react';
 import PatientDashboard from './components/PatientDashboard';
 import PatientSelector from './components/PatientSelector';
 import PatientInsights from './components/PatientInsights';
-import DevRevPlug from './components/DevRevPlug';
-
 function App() {
   const [patients, setPatients] = useState([]);
   const [selectedPatient, setSelectedPatient] = useState(null);
@@ -50,7 +48,6 @@ function App() {
 
   return (
     <div className="app">
-      <DevRevPlug />
       <header className="header">
         <div className="logo">
           <div className="logo-icon">💓</div>

@@ -3,7 +3,9 @@ const PLUG_SCRIPT_URL = 'https://plug-platform.devrev.ai/static/plug.js';
 const DEMO_USER_REF = 'adam@demo.com';
 const DEMO_ACCOUNT_REF = 'demo.com';
 
-function waitForPlugSdk(maxAttempts = 30) {
+let initPromise = null;
+
+function waitForPlugSdk(maxAttempts = 50) {
   return new Promise((resolve, reject) => {
     let attempts = 0;
     const check = () => {
@@ -21,50 +23,62 @@ function waitForPlugSdk(maxAttempts = 30) {
   });
 }
 
-export async function initializeDevRevPlug(shouldOpen = false) {
-  if (typeof window === 'undefined') return;
-
-  try {
-    const params = new URLSearchParams({
-      user_ref: DEMO_USER_REF,
-      account_ref: DEMO_ACCOUNT_REF
-    });
-    const response = await fetch(`/api/devrev/session?${params}`);
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      console.error('DevRev Plug:', data.error || 'Session request failed');
-      return;
-    }
-
-    const plugSDK = await waitForPlugSdk();
-
-    plugSDK.init({
-      app_id: data.app_id,
-      enable_session_recording: true,
-      session_token: data.access_token
-    });
-
-    if (shouldOpen && plugSDK.open) {
-      setTimeout(() => plugSDK.open(), 500);
-    }
-  } catch (error) {
-    console.error('DevRev Plug: failed to initialize', error);
+function shutdownPlugIfNeeded() {
+  if (window.plugSDK?.isPlugInitialized && window.plugSDK.shutdown) {
+    window.plugSDK.shutdown();
   }
 }
 
-export function loadDevRevPlugScript() {
-  if (typeof window === 'undefined') return;
+async function fetchSession() {
+  const params = new URLSearchParams({
+    user_ref: DEMO_USER_REF,
+    account_ref: DEMO_ACCOUNT_REF
+  });
+  const response = await fetch(`/api/devrev/session?${params}`);
+  const data = await response.json();
 
-  if (document.querySelector('script[src*="plug.js"]')) {
-    initializeDevRevPlug(false);
-    return;
+  if (!response.ok || !data.success) {
+    throw new Error(data.error || `Session request failed (${response.status})`);
   }
 
-  const script = document.createElement('script');
-  script.src = PLUG_SCRIPT_URL;
-  script.type = 'text/javascript';
-  script.onload = () => initializeDevRevPlug(false);
-  script.onerror = () => console.error('DevRev Plug: failed to load plug.js');
-  document.head.appendChild(script);
+  return data;
+}
+
+export async function initializeDevRevPlug(shouldOpen = false) {
+  if (typeof window === 'undefined') return;
+
+  shutdownPlugIfNeeded();
+
+  const session = await fetchSession();
+  const plugSDK = await waitForPlugSdk();
+
+  plugSDK.init({
+    app_id: session.app_id,
+    enable_session_recording: true,
+    session_token: session.access_token
+  });
+
+  if (shouldOpen && plugSDK.open) {
+    setTimeout(() => plugSDK.open(), 500);
+  }
+}
+
+export function bootDevRevPlug() {
+  if (typeof window === 'undefined') return;
+
+  if (!initPromise) {
+    initPromise = (async () => {
+      try {
+        if (!window.plugSDK?.init) {
+          await waitForPlugSdk();
+        }
+        await initializeDevRevPlug(false);
+      } catch (error) {
+        console.error('DevRev Plug:', error.message || error);
+        initPromise = null;
+      }
+    })();
+  }
+
+  return initPromise;
 }
