@@ -115,4 +115,59 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+const DEFAULT_USER_REF = 'user@demo.com';
+const DEFAULT_ACCOUNT_REF = 'demo.com';
+
+app.get('/api/devrev/session', async (req, res) => {
+  const appId = process.env.DEVREV_APP_ID;
+  const aat = process.env.DEVREV_AAT;
+
+  if (!appId || !aat) {
+    return res.status(503).json({
+      success: false,
+      error: 'DevRev not configured. Set DEVREV_APP_ID and DEVREV_AAT environment variables.'
+    });
+  }
+
+  const userRef = req.query.user_ref || DEFAULT_USER_REF;
+  const accountRef = req.query.account_ref || DEFAULT_ACCOUNT_REF;
+
+  try {
+    const response = await fetch('https://api.devrev.ai/auth-tokens.create', {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json, text/plain, */*',
+        Authorization: aat,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        rev_info: {
+          user_ref: userRef,
+          account_ref: accountRef
+        }
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        success: false,
+        error: data.message || data.error || 'Failed to create DevRev session'
+      });
+    }
+
+    res.json({
+      success: true,
+      app_id: appId,
+      access_token: data.access_token
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      error: error.message || 'DevRev session request failed'
+    });
+  }
+});
+
 export default app;

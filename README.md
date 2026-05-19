@@ -82,13 +82,16 @@ No environment variables are required for the patient data API.
 
 ### DevRev Plug widget
 
-The site includes the [DevRev Plug](https://devrev.ai) chat widget (same integration as the [banking demo](https://github.com/shadenchehab/banking)).
+The site includes the [DevRev Plug](https://devrev.ai) chat widget. Session tokens are created server-side via `GET /api/devrev/session` (credentials are not baked into the frontend build).
 
-1. Copy `frontend/.env.example` to `frontend/.env.local`
-2. Set `VITE_DEVREV_APP_ID` and `VITE_DEVREV_AAT` from your DevRev Plug settings (use the same values as the banking project if you share one Plug app)
-3. For **Vercel**, add the same `VITE_*` variables under Project → Settings → Environment Variables, then redeploy
+**Local:** Copy `.env.example` to `.env` at the repo root and set:
 
-Optional: `VITE_DEVREV_USER_REF` (default `user@demo.com`), `VITE_DEVREV_ACCOUNT_REF` (default `demo.com`).
+- `DEVREV_APP_ID` — your Plug app ID
+- `DEVREV_AAT` — your DevRev personal access token
+
+**Vercel:** Add the same two variables under **Project → Settings → Environment Variables** (all environments), then **Redeploy**.
+
+> If the Plug does not appear, open the browser console — you will see `DevRev not configured` when these env vars are missing on the server.
 
 ## API Endpoints
 
@@ -100,6 +103,7 @@ Optional: `VITE_DEVREV_USER_REF` (default `user@demo.com`), `VITE_DEVREV_ACCOUNT
 | `GET /api/patients/:id/devices` | Get connected devices |
 | `GET /api/insights` | Patient insights dashboard data |
 | `GET /api/health` | Health check |
+| `GET /api/devrev/session` | DevRev Plug session token (server-side) |
 
 ### Example API Call
 

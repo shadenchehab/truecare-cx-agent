@@ -1,73 +1,56 @@
 const PLUG_SCRIPT_URL = 'https://plug-platform.devrev.ai/static/plug.js';
-const AUTH_TOKENS_URL = 'https://api.devrev.ai/auth-tokens.create';
 
-const DEFAULT_USER_REF = 'user@demo.com';
-const DEFAULT_ACCOUNT_REF = 'demo.com';
-
-function getConfig() {
-  return {
-    appId: import.meta.env.VITE_DEVREV_APP_ID,
-    aat: import.meta.env.VITE_DEVREV_AAT,
-    userRef: import.meta.env.VITE_DEVREV_USER_REF || DEFAULT_USER_REF,
-    accountRef: import.meta.env.VITE_DEVREV_ACCOUNT_REF || DEFAULT_ACCOUNT_REF,
-    enableSessionRecording:
-      import.meta.env.VITE_DEVREV_SESSION_RECORDING !== 'false'
-  };
+function waitForPlugSdk(maxAttempts = 30) {
+  return new Promise((resolve, reject) => {
+    let attempts = 0;
+    const check = () => {
+      if (window.plugSDK?.init) {
+        resolve(window.plugSDK);
+        return;
+      }
+      if (attempts++ >= maxAttempts) {
+        reject(new Error('DevRev Plug: plugSDK did not load in time'));
+        return;
+      }
+      setTimeout(check, 100);
+    };
+    check();
+  });
 }
 
-export function initializeDevRevPlug(shouldOpen = false) {
+export async function initializeDevRevPlug(shouldOpen = false) {
   if (typeof window === 'undefined') return;
 
-  const { appId, aat, userRef, accountRef, enableSessionRecording } = getConfig();
+  try {
+    const response = await fetch('/api/devrev/session');
+    const data = await response.json();
 
-  if (!appId || !aat) {
-    console.warn(
-      'DevRev Plug: set VITE_DEVREV_APP_ID and VITE_DEVREV_AAT in .env (see .env.example)'
-    );
-    return;
+    if (!response.ok || !data.success) {
+      console.error('DevRev Plug:', data.error || 'Session request failed');
+      return;
+    }
+
+    const plugSDK = await waitForPlugSdk();
+
+    plugSDK.init({
+      app_id: data.app_id,
+      enable_session_recording: true,
+      session_token: data.access_token
+    });
+
+    if (shouldOpen && plugSDK.open) {
+      setTimeout(() => plugSDK.open(), 500);
+    }
+  } catch (error) {
+    console.error('DevRev Plug: failed to initialize', error);
   }
-
-  if (!window.plugSDK?.init) {
-    console.error('DevRev Plug: plugSDK is not available.');
-    return;
-  }
-
-  fetch(AUTH_TOKENS_URL, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json, text/plain, */*',
-      Authorization: aat,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      rev_info: {
-        user_ref: userRef,
-        account_ref: accountRef
-      }
-    })
-  })
-    .then((response) => response.json())
-    .then((data) => {
-      window.plugSDK.init({
-        app_id: appId,
-        enable_session_recording: enableSessionRecording,
-        session_token: data.access_token
-      });
-
-      if (shouldOpen && window.plugSDK.open) {
-        setTimeout(() => window.plugSDK.open(), 500);
-      }
-    })
-    .catch((error) => console.error('DevRev Plug: failed to initialize', error));
 }
 
 export function loadDevRevPlugScript() {
   if (typeof window === 'undefined') return;
 
   if (document.querySelector('script[src*="plug.js"]')) {
-    if (window.plugSDK) {
-      initializeDevRevPlug(false);
-    }
+    initializeDevRevPlug(false);
     return;
   }
 
@@ -75,5 +58,6 @@ export function loadDevRevPlugScript() {
   script.src = PLUG_SCRIPT_URL;
   script.type = 'text/javascript';
   script.onload = () => initializeDevRevPlug(false);
+  script.onerror = () => console.error('DevRev Plug: failed to load plug.js');
   document.head.appendChild(script);
 }
