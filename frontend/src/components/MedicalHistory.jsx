@@ -1,19 +1,38 @@
 import React from 'react';
+import {
+  AlertTriangle,
+  Building2,
+  ClipboardList,
+  Icon,
+  Phone,
+  Pill,
+  ScrollText,
+  Smile,
+  Siren,
+  Syringe
+} from './icons';
 
 function MedicalHistory({ history, temperament, emergencyContacts }) {
   return (
     <div className="card">
       <div className="card-header">
-        <h3>📋 Medical History & Background</h3>
+        <h3 className="with-icon">
+          <Icon icon={ClipboardList} size={20} className="heading-icon" />
+          Medical History & Background
+        </h3>
       </div>
       <div className="card-body">
-        {/* Emergency Contacts */}
         <div className="history-section">
-          <h4>🚨 Emergency Contacts</h4>
+          <h4 className="with-icon">
+            <Icon icon={Siren} size={18} className="heading-icon" />
+            Emergency Contacts
+          </h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {emergencyContacts.map((contact, idx) => (
               <div key={idx} className="emergency-contact">
-                <div className="emergency-icon">☎️</div>
+                <div className="emergency-icon">
+                  <Icon icon={Phone} size={20} />
+                </div>
                 <div className="emergency-info">
                   <h4>{contact.name} ({contact.relationship})</h4>
                   <p>{contact.phone}</p>
@@ -23,9 +42,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Temperament */}
         <div className="history-section">
-          <h4>😊 Patient Temperament</h4>
+          <h4 className="with-icon">
+            <Icon icon={Smile} size={18} className="heading-icon" />
+            Patient Temperament
+          </h4>
           <div className="temperament-card">
             <h4>{temperament.mood}</h4>
             <p><strong>Demeanor:</strong> {temperament.demeanor}</p>
@@ -34,9 +55,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Diagnosed Conditions */}
         <div className="history-section">
-          <h4>🏥 Diagnosed Conditions</h4>
+          <h4 className="with-icon">
+            <Icon icon={Building2} size={18} className="heading-icon" />
+            Diagnosed Conditions
+          </h4>
           <div className="history-list">
             {history.diagnosedConditions.map((condition, idx) => (
               <div key={idx} className="history-item" style={{ 
@@ -75,9 +98,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Medications */}
         <div className="history-section">
-          <h4>💊 Current Medications</h4>
+          <h4 className="with-icon">
+            <Icon icon={Pill} size={18} className="heading-icon" />
+            Current Medications
+          </h4>
           <div className="history-list">
             {history.medications.map((med, idx) => (
               <div key={idx} className="medication-item">
@@ -94,9 +119,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Allergies */}
         <div className="history-section">
-          <h4>⚠️ Allergies</h4>
+          <h4 className="with-icon">
+            <Icon icon={AlertTriangle} size={18} className="heading-icon" />
+            Allergies
+          </h4>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {history.allergies.map((allergy, idx) => (
               <span key={idx} style={{
@@ -112,9 +139,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Surgical History */}
         <div className="history-section">
-          <h4>🔪 Surgical History</h4>
+          <h4 className="with-icon">
+            <Icon icon={Syringe} size={18} className="heading-icon" />
+            Surgical History
+          </h4>
           <div className="history-list">
             {history.surgicalHistory.map((surgery, idx) => (
               <div key={idx} className="history-item">
@@ -127,9 +156,11 @@ function MedicalHistory({ history, temperament, emergencyContacts }) {
           </div>
         </div>
 
-        {/* Past Medical History */}
         <div className="history-section">
-          <h4>📜 Past Medical History</h4>
+          <h4 className="with-icon">
+            <Icon icon={ScrollText} size={18} className="heading-icon" />
+            Past Medical History
+          </h4>
           <div className="history-list">
             {history.pastMedicalHistory.map((item, idx) => (
               <div key={idx} className="history-item">

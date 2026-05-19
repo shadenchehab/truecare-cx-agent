@@ -1,13 +1,5 @@
 import React from 'react';
-
-const deviceIcons = {
-  'Blood Pressure Monitor': '🩸',
-  'Glucose Monitor': '🍬',
-  'Sleep & Activity Tracker': '⌚',
-  'Smartwatch': '⌚',
-  'Smart Scale': '⚖️',
-  'Smart Thermometer': '🌡️'
-};
+import { deviceTypeIcons, Icon, Radio, Smartphone } from './icons';
 
 function DevicesList({ devices }) {
   const formatLastSync = (dateString) => {
@@ -25,7 +17,10 @@ function DevicesList({ devices }) {
   return (
     <div className="card" style={{ marginTop: '1.5rem' }}>
       <div className="card-header">
-        <h3>📱 Connected Devices</h3>
+        <h3 className="with-icon">
+          <Icon icon={Smartphone} size={20} className="heading-icon" />
+          Connected Devices
+        </h3>
         <span style={{ 
           fontSize: '0.75rem', 
           background: '#d1fae5', 
@@ -39,20 +34,23 @@ function DevicesList({ devices }) {
       </div>
       <div className="card-body">
         <div className="devices-grid">
-          {devices.map((device, index) => (
-            <div key={index} className="device-item">
-              <div className="device-icon">
-                {deviceIcons[device.type] || '📟'}
+          {devices.map((device, index) => {
+            const DeviceIcon = deviceTypeIcons[device.type] || Radio;
+            return (
+              <div key={index} className="device-item">
+                <div className="device-icon">
+                  <Icon icon={DeviceIcon} size={22} />
+                </div>
+                <div className="device-info">
+                  <h4>{device.name}</h4>
+                  <p>Synced {formatLastSync(device.lastSync)}</p>
+                </div>
+                <div className="device-status">
+                  <span className={`status-dot ${device.status !== 'connected' ? 'disconnected' : ''}`}></span>
+                </div>
               </div>
-              <div className="device-info">
-                <h4>{device.name}</h4>
-                <p>Synced {formatLastSync(device.lastSync)}</p>
-              </div>
-              <div className="device-status">
-                <span className={`status-dot ${device.status !== 'connected' ? 'disconnected' : ''}`}></span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

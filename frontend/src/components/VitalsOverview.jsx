@@ -1,7 +1,7 @@
 import React from 'react';
+import { BarChart3, Icon, TrendIcon, vitalIconMap } from './icons';
 
 function VitalsOverview({ readings }) {
-  // Get latest readings
   const latestBP = readings.bloodPressure[readings.bloodPressure.length - 1];
   const latestGlucose = readings.bloodGlucose[readings.bloodGlucose.length - 1];
   const latestHR = readings.heartRate[readings.heartRate.length - 1];
@@ -10,7 +10,6 @@ function VitalsOverview({ readings }) {
   const latestSleep = readings.sleep[readings.sleep.length - 1];
   const latestTemp = readings.temperature[readings.temperature.length - 1];
 
-  // Calculate trends (compare to 3 days ago)
   const getBPTrend = () => {
     const older = readings.bloodPressure[readings.bloodPressure.length - 10];
     if (!older) return 'stable';
@@ -31,7 +30,7 @@ function VitalsOverview({ readings }) {
 
   const vitals = [
     {
-      icon: '🩸',
+      iconKey: 'bp',
       iconClass: 'bp',
       title: 'Blood Pressure',
       value: `${latestBP.systolic}/${latestBP.diastolic}`,
@@ -40,7 +39,7 @@ function VitalsOverview({ readings }) {
       time: latestBP.time
     },
     {
-      icon: '🍬',
+      iconKey: 'glucose',
       iconClass: 'glucose',
       title: 'Blood Glucose',
       value: latestGlucose.value,
@@ -49,7 +48,7 @@ function VitalsOverview({ readings }) {
       time: latestGlucose.time
     },
     {
-      icon: '❤️',
+      iconKey: 'heart',
       iconClass: 'heart',
       title: 'Heart Rate',
       value: latestHR.resting,
@@ -58,7 +57,7 @@ function VitalsOverview({ readings }) {
       time: 'Today'
     },
     {
-      icon: '💨',
+      iconKey: 'oxygen',
       iconClass: 'oxygen',
       title: 'Oxygen Saturation',
       value: latestO2.average,
@@ -67,7 +66,7 @@ function VitalsOverview({ readings }) {
       time: 'Today'
     },
     {
-      icon: '⚖️',
+      iconKey: 'weight',
       iconClass: 'weight',
       title: 'Weight',
       value: latestWeight.value.toFixed(1),
@@ -76,7 +75,7 @@ function VitalsOverview({ readings }) {
       time: 'Today'
     },
     {
-      icon: '😴',
+      iconKey: 'sleep',
       iconClass: 'sleep',
       title: 'Sleep Duration',
       value: latestSleep.duration.toFixed(1),
@@ -85,7 +84,7 @@ function VitalsOverview({ readings }) {
       quality: latestSleep.quality
     },
     {
-      icon: '🌡️',
+      iconKey: 'temp',
       iconClass: 'temp',
       title: 'Body Temperature',
       value: latestTemp.value.toFixed(1),
@@ -95,18 +94,13 @@ function VitalsOverview({ readings }) {
     }
   ];
 
-  const getTrendIcon = (trend) => {
-    switch (trend) {
-      case 'up': return '↑';
-      case 'down': return '↓';
-      default: return '→';
-    }
-  };
-
   return (
     <div className="card">
       <div className="card-header">
-        <h3>📊 Latest Vitals</h3>
+        <h3 className="with-icon">
+          <Icon icon={BarChart3} size={20} className="heading-icon" />
+          Latest Vitals
+        </h3>
         <span style={{ fontSize: '0.8rem', color: '#64748b' }}>
           Last updated: {new Date().toLocaleTimeString()}
         </span>
@@ -117,7 +111,7 @@ function VitalsOverview({ readings }) {
             <div key={index} className="vital-card">
               <div className="vital-header">
                 <div className={`vital-icon ${vital.iconClass}`}>
-                  {vital.icon}
+                  <Icon icon={vitalIconMap[vital.iconKey]} size={20} />
                 </div>
                 <span className="vital-title">{vital.title}</span>
               </div>
@@ -126,7 +120,8 @@ function VitalsOverview({ readings }) {
                 <span className="vital-unit"> {vital.unit}</span>
               </div>
               <div className={`vital-trend ${vital.trend}`}>
-                {getTrendIcon(vital.trend)} {vital.trend}
+                <TrendIcon trend={vital.trend} size={14} />
+                <span>{vital.trend}</span>
                 {vital.time && <span style={{ marginLeft: '0.5rem', color: '#94a3b8' }}>• {vital.time}</span>}
                 {vital.quality && <span style={{ marginLeft: '0.5rem', color: '#94a3b8' }}>• {vital.quality}</span>}
               </div>

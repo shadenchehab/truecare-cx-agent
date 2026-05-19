@@ -5,6 +5,7 @@ import ReadingsChart from './ReadingsChart';
 import DevicesList from './DevicesList';
 import MedicalHistory from './MedicalHistory';
 import MonitoringProtocol from './MonitoringProtocol';
+import { Activity, ClipboardList, Icon, LayoutDashboard, Settings } from './icons';
 
 function PatientDashboard({ patient }) {
   const [activeTab, setActiveTab] = useState('overview');
@@ -22,25 +23,29 @@ function PatientDashboard({ patient }) {
             className={`tab ${activeTab === 'overview' ? 'active' : ''}`}
             onClick={() => setActiveTab('overview')}
           >
-            📊 Overview
+            <Icon icon={LayoutDashboard} size={16} className="tab-inline-icon" />
+            Overview
           </button>
           <button 
             className={`tab ${activeTab === 'vitals' ? 'active' : ''}`}
             onClick={() => setActiveTab('vitals')}
           >
-            💓 Vitals
+            <Icon icon={Activity} size={16} className="tab-inline-icon" />
+            Vitals
           </button>
           <button 
             className={`tab ${activeTab === 'history' ? 'active' : ''}`}
             onClick={() => setActiveTab('history')}
           >
-            📋 Medical History
+            <Icon icon={ClipboardList} size={16} className="tab-inline-icon" />
+            Medical History
           </button>
           <button 
             className={`tab ${activeTab === 'protocol' ? 'active' : ''}`}
             onClick={() => setActiveTab('protocol')}
           >
-            ⚙️ Protocol
+            <Icon icon={Settings} size={16} className="tab-inline-icon" />
+            Protocol
           </button>
         </div>
 

@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import PatientDashboard from './components/PatientDashboard';
 import PatientSelector from './components/PatientSelector';
 import PatientInsights from './components/PatientInsights';
+import { Activity, BarChart3, Icon, User } from './components/icons';
+
 function App() {
   const [patients, setPatients] = useState([]);
   const [selectedPatient, setSelectedPatient] = useState(null);
@@ -62,7 +64,9 @@ function App() {
     <div className="app">
       <header className="header">
         <div className="logo">
-          <div className="logo-icon">💓</div>
+          <div className="logo-icon">
+            <Icon icon={Activity} size={22} />
+          </div>
           <h1>Vital<span>Link</span></h1>
         </div>
         
@@ -72,14 +76,14 @@ function App() {
             className={`nav-btn ${activeView === 'patients' ? 'active' : ''}`}
             onClick={() => setActiveView('patients')}
           >
-            <span className="nav-icon">👤</span>
+            <Icon icon={User} size={16} className="nav-icon" />
             Patient Records
           </button>
           <button 
             className={`nav-btn ${activeView === 'insights' ? 'active' : ''}`}
             onClick={() => setActiveView('insights')}
           >
-            <span className="nav-icon">📊</span>
+            <Icon icon={BarChart3} size={16} className="nav-icon" />
             Patient Insights
           </button>
         </nav>

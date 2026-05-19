@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { chartTitleIcons, ClipboardList, Icon } from './icons';
 import {
   LineChart,
   Line,
@@ -82,7 +83,7 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
 
   const chartConfigs = {
     bloodPressure: {
-      title: '🩸 Blood Pressure Trends',
+      title: 'Blood Pressure Trends',
       data: formatBPData(),
       lines: [
         { dataKey: 'systolic', stroke: '#e11d48', name: 'Systolic' },
@@ -91,7 +92,7 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
       yDomain: [50, 180]
     },
     bloodGlucose: {
-      title: '🍬 Blood Glucose Levels',
+      title: 'Blood Glucose Levels',
       data: formatGlucoseData(),
       lines: [
         { dataKey: 'fasting', stroke: '#7c3aed', name: 'Fasting' },
@@ -100,7 +101,7 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
       yDomain: [60, 220]
     },
     sleep: {
-      title: '😴 Sleep Analysis',
+      title: 'Sleep Analysis',
       data: formatSleepData(),
       lines: [
         { dataKey: 'duration', stroke: '#8b5cf6', name: 'Hours' }
@@ -108,7 +109,7 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
       yDomain: [0, 10]
     },
     heartRate: {
-      title: '❤️ Heart Rate',
+      title: 'Heart Rate',
       data: formatHRData(),
       lines: [
         { dataKey: 'resting', stroke: '#ef4444', name: 'Resting' },
@@ -123,7 +124,10 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
   return (
     <div className="card" style={{ marginTop: '1.5rem' }}>
       <div className="card-header">
-        <h3>{currentChart.title}</h3>
+        <h3 className="with-icon">
+          <Icon icon={chartTitleIcons[chartType]} size={20} className="heading-icon" />
+          {currentChart.title}
+        </h3>
         <div className="tabs" style={{ margin: 0, padding: '0.25rem', background: 'var(--gray-100)' }}>
           <button 
             className={`tab ${chartType === 'bloodPressure' ? 'active' : ''}`}
@@ -208,7 +212,10 @@ function ReadingsChart({ readings, patientName, detailed = false }) {
 
         {detailed && (
           <div style={{ marginTop: '2rem', overflowX: 'auto' }}>
-            <h4 style={{ marginBottom: '1rem', color: '#475569' }}>📋 Recent Readings</h4>
+            <h4 className="with-icon" style={{ marginBottom: '1rem', color: '#475569' }}>
+              <Icon icon={ClipboardList} size={18} className="heading-icon" />
+              Recent Readings
+            </h4>
             <table className="readings-table">
               <thead>
                 <tr>

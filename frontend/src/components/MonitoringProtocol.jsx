@@ -1,76 +1,49 @@
 import React from 'react';
-
-const protocolIcons = {
-  bloodPressure: '🩸',
-  bloodGlucose: '🍬',
-  weight: '⚖️',
-  sleep: '😴',
-  temperature: '🌡️'
-};
+import { BarChart3, Bell, Icon, protocolIconMap, Settings } from './icons';
 
 function MonitoringProtocol({ protocol }) {
   const protocols = [
-    {
-      key: 'bloodPressure',
-      title: 'Blood Pressure Monitoring',
-      ...protocol.bloodPressure
-    },
-    {
-      key: 'bloodGlucose',
-      title: 'Blood Glucose Monitoring',
-      ...protocol.bloodGlucose
-    },
-    {
-      key: 'weight',
-      title: 'Weight Monitoring',
-      ...protocol.weight
-    },
-    {
-      key: 'sleep',
-      title: 'Sleep Tracking',
-      ...protocol.sleep
-    }
+    { key: 'bloodPressure', title: 'Blood Pressure Monitoring', ...protocol.bloodPressure },
+    { key: 'bloodGlucose', title: 'Blood Glucose Monitoring', ...protocol.bloodGlucose },
+    { key: 'weight', title: 'Weight Monitoring', ...protocol.weight },
+    { key: 'sleep', title: 'Sleep Tracking', ...protocol.sleep }
   ];
 
   return (
     <div className="card">
       <div className="card-header">
-        <h3>⚙️ Monitoring Protocol</h3>
+        <h3 className="with-icon">
+          <Icon icon={Settings} size={20} className="heading-icon" />
+          Monitoring Protocol
+        </h3>
       </div>
       <div className="card-body">
         <div className="protocol-list">
-          {protocols.map((p, idx) => (
-            <div key={idx} className="protocol-item">
-              <div style={{ 
-                fontSize: '1.5rem',
-                width: '48px',
-                height: '48px',
-                background: 'white',
-                borderRadius: '12px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.08)'
-              }}>
-                {protocolIcons[p.key] || '📊'}
+          {protocols.map((p, idx) => {
+            const ProtocolIcon = protocolIconMap[p.key] || BarChart3;
+            return (
+              <div key={idx} className="protocol-item">
+                <div className="protocol-icon-box">
+                  <Icon icon={ProtocolIcon} size={24} />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <h4>{p.title}</h4>
+                  <p>
+                    <strong>Frequency:</strong> {p.frequency}
+                    {p.times && <> • <strong>Times:</strong> {p.times.join(', ')}</>}
+                  </p>
+                  {p.notes && <p style={{ color: '#64748b' }}>{p.notes}</p>}
+                  {p.device && <p><strong>Device:</strong> {p.device}</p>}
+                </div>
               </div>
-              <div style={{ flex: 1 }}>
-                <h4>{p.title}</h4>
-                <p>
-                  <strong>Frequency:</strong> {p.frequency}
-                  {p.times && <> • <strong>Times:</strong> {p.times.join(', ')}</>}
-                </p>
-                {p.notes && <p style={{ color: '#64748b' }}>{p.notes}</p>}
-                {p.device && <p><strong>Device:</strong> {p.device}</p>}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* Alerts Configuration */}
         <div style={{ marginTop: '2rem' }}>
-          <h4 style={{ marginBottom: '1rem', color: '#475569', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            🔔 Alert Thresholds
+          <h4 className="with-icon" style={{ marginBottom: '1rem', color: '#475569' }}>
+            <Icon icon={Bell} size={18} className="heading-icon" />
+            Alert Thresholds
           </h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
             {protocol.alerts.map((alert, idx) => (

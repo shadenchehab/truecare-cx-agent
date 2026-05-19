@@ -1,4 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import {
+  AlertTriangle,
+  Calendar,
+  Check,
+  CheckCircle2,
+  ClipboardList,
+  Clock,
+  Flame,
+  Icon,
+  Lightbulb,
+  Pill,
+  RiskLevelIcon,
+  SeverityIcon,
+  Siren,
+  XCircle,
+  Zap
+} from './icons';
+
 
 function PatientInsights() {
   const [insights, setInsights] = useState([]);
@@ -23,16 +41,6 @@ function PatientInsights() {
     }
   };
 
-  const getRiskIcon = (level) => {
-    switch (level.toLowerCase()) {
-      case 'high': return '🔴';
-      case 'moderate': return '🟡';
-      case 'medium': return '🟡';
-      case 'low': return '🟢';
-      default: return '⚪';
-    }
-  };
-
   const getRiskBadgeClass = (level) => {
     switch (level.toLowerCase()) {
       case 'high': return 'risk-badge high';
@@ -45,9 +53,9 @@ function PatientInsights() {
 
   const getPriorityBadge = (priority) => {
     const styles = {
-      high: { bg: '#fee2e2', color: '#b91c1c', label: '🔥 High Priority' },
-      medium: { bg: '#fef3c7', color: '#92400e', label: '⚡ Medium' },
-      routine: { bg: '#d1fae5', color: '#059669', label: '✓ Routine' }
+      high: { bg: '#fee2e2', color: '#b91c1c', icon: Flame, label: 'High Priority' },
+      medium: { bg: '#fef3c7', color: '#92400e', icon: Zap, label: 'Medium' },
+      routine: { bg: '#d1fae5', color: '#059669', icon: Check, label: 'Routine' }
     };
     const style = styles[priority] || styles.routine;
     return (
@@ -57,8 +65,12 @@ function PatientInsights() {
         padding: '0.25rem 0.75rem',
         borderRadius: '999px',
         fontSize: '0.75rem',
-        fontWeight: '600'
+        fontWeight: '600',
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: '0.35rem'
       }}>
+        <Icon icon={style.icon} size={14} />
         {style.label}
       </span>
     );
@@ -104,21 +116,21 @@ function PatientInsights() {
           className={`insights-tab ${activeSection === 'risk' ? 'active' : ''}`}
           onClick={() => setActiveSection('risk')}
         >
-          <span className="tab-icon">⚠️</span>
+          <Icon icon={AlertTriangle} size={16} className="tab-icon" />
           Risk Overview
         </button>
         <button 
           className={`insights-tab ${activeSection === 'medication' ? 'active' : ''}`}
           onClick={() => setActiveSection('medication')}
         >
-          <span className="tab-icon">💊</span>
+          <Icon icon={Pill} size={16} className="tab-icon" />
           Medication Adherence
         </button>
         <button 
           className={`insights-tab ${activeSection === 'visits' ? 'active' : ''}`}
           onClick={() => setActiveSection('visits')}
         >
-          <span className="tab-icon">📅</span>
+          <Icon icon={Calendar} size={16} className="tab-icon" />
           Visit Planning
         </button>
       </div>
@@ -127,7 +139,7 @@ function PatientInsights() {
       {activeSection === 'risk' && (
         <div className="insights-section">
           <div className="section-header">
-            <h2>⚠️ Patient Risk Overview</h2>
+            <h2 className="with-icon"><Icon icon={AlertTriangle} size={22} className="heading-icon" />Patient Risk Overview</h2>
             <p className="section-subtitle">Patients ranked by risk score • Real-time monitoring alerts</p>
           </div>
 
@@ -168,7 +180,7 @@ function PatientInsights() {
                     </td>
                     <td>
                       <span className={getRiskBadgeClass(patient.riskLevel)}>
-                        {getRiskIcon(patient.riskLevel)} {patient.riskLevel}
+                        <RiskLevelIcon level={patient.riskLevel} /> {patient.riskLevel}
                       </span>
                     </td>
                     <td>
@@ -205,7 +217,7 @@ function PatientInsights() {
                   <div>
                     <h4>{patient.firstName}</h4>
                     <span className={getRiskBadgeClass(patient.riskLevel)}>
-                      {getRiskIcon(patient.riskLevel)} {patient.riskLevel} Risk
+                      <RiskLevelIcon level={patient.riskLevel} /> {patient.riskLevel} Risk
                     </span>
                   </div>
                   <div className="risk-score-circle">
@@ -217,7 +229,7 @@ function PatientInsights() {
                     patient.riskSignals.map((signal, idx) => (
                       <div key={idx} className={`signal-item ${signal.severity}`}>
                         <span className="signal-severity">
-                          {signal.severity === 'high' ? '🔴' : signal.severity === 'medium' ? '🟡' : '🟢'}
+                          <SeverityIcon severity={signal.severity} size={14} />
                         </span>
                         <div className="signal-content">
                           <strong>{signal.signal}</strong>
@@ -227,7 +239,7 @@ function PatientInsights() {
                     ))
                   ) : (
                     <div className="signal-item stable">
-                      <span className="signal-severity">✅</span>
+                      <span className="signal-severity"><Icon icon={CheckCircle2} size={16} className="severity-icon low" /></span>
                       <div className="signal-content">
                         <strong>All vitals stable</strong>
                         <p>No risk signals detected this week</p>
@@ -245,7 +257,7 @@ function PatientInsights() {
       {activeSection === 'medication' && (
         <div className="insights-section">
           <div className="section-header">
-            <h2>💊 Medication Adherence</h2>
+            <h2 className="with-icon"><Icon icon={Pill} size={22} className="heading-icon" />Medication Adherence</h2>
             <p className="section-subtitle">Weekly adherence tracking • Missed and late doses</p>
           </div>
 
@@ -301,7 +313,7 @@ function PatientInsights() {
                     {patient.medicationAdherence.recentEvents.slice(0, 3).map((event, idx) => (
                       <div key={idx} className={`event-item ${event.event}`}>
                         <span className="event-icon">
-                          {event.event === 'missed' ? '❌' : '⏰'}
+                          {event.event === 'missed' ? <Icon icon={XCircle} size={16} /> : <Icon icon={Clock} size={16} />}
                         </span>
                         <div className="event-content">
                           <strong>{event.medication}</strong>
@@ -320,7 +332,7 @@ function PatientInsights() {
                 <div className="adherence-insights">
                   {patient.medicationAdherence.insights.map((insight, idx) => (
                     <div key={idx} className="insight-item">
-                      <span className="insight-icon">💡</span>
+                      <span className="insight-icon"><Icon icon={Lightbulb} size={16} /></span>
                       <span>{insight}</span>
                     </div>
                   ))}
@@ -335,14 +347,14 @@ function PatientInsights() {
       {activeSection === 'visits' && (
         <div className="insights-section">
           <div className="section-header">
-            <h2>📅 Visit Planning Assistant</h2>
+            <h2 className="with-icon"><Icon icon={Calendar} size={22} className="heading-icon" />Visit Planning Assistant</h2>
             <p className="section-subtitle">Schedule optimization • Priority recommendations</p>
           </div>
 
           <div className="visit-planning-grid">
             {/* Priority Queue */}
             <div className="visit-queue-card">
-              <h3>🔥 Priority Queue</h3>
+              <h3 className="with-icon"><Icon icon={Flame} size={20} className="heading-icon" />Priority Queue</h3>
               <div className="visit-queue">
                 {[...insights]
                   .sort((a, b) => {
@@ -365,7 +377,7 @@ function PatientInsights() {
 
             {/* Visit Schedule Table */}
             <div className="visit-schedule-card">
-              <h3>📋 Visit Schedule</h3>
+              <h3 className="with-icon"><Icon icon={ClipboardList} size={20} className="heading-icon" />Visit Schedule</h3>
               <table className="visit-table">
                 <thead>
                   <tr>
@@ -412,11 +424,11 @@ function PatientInsights() {
 
           {/* Recommendations */}
           <div className="visit-recommendations">
-            <h3>💡 Recommendations</h3>
+            <h3 className="with-icon"><Icon icon={Lightbulb} size={20} className="heading-icon" />Recommendations</h3>
             <div className="recommendation-cards">
               {insights.filter(p => p.visitPriority === 'high').map((patient) => (
                 <div key={patient.id} className="recommendation-card urgent">
-                  <div className="rec-icon">🚨</div>
+                  <div className="rec-icon"><Icon icon={Siren} size={22} /></div>
                   <div className="rec-content">
                     <h4>Urgent: Schedule {patient.firstName}'s visit sooner</h4>
                     <p>
@@ -428,7 +440,7 @@ function PatientInsights() {
               ))}
               {insights.filter(p => p.medicationAdherence.overallScore < 90).map((patient) => (
                 <div key={`med-${patient.id}`} className="recommendation-card info">
-                  <div className="rec-icon">💊</div>
+                  <div className="rec-icon"><Icon icon={Pill} size={22} /></div>
                   <div className="rec-content">
                     <h4>Medication Review: {patient.firstName}</h4>
                     <p>
