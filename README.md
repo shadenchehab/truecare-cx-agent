@@ -5,6 +5,10 @@ Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev Plu
 - **GitHub:** [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
 - **Production:** https://truecare-cx.vercel.app
 
+## Fresh Vercel project?
+
+See **[docs/FRESH_VERCEL.md](docs/FRESH_VERCEL.md)** — recreate `truecare-cx` on Vercel after deleting the old project.
+
 ## PluG not showing?
 
 See **[docs/PLUG_SETUP.md](docs/PLUG_SETUP.md)** — step-by-step checklist (env vars, redeploy, verify API, anonymous mode).

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Serena Health — CX Agent Demo</title>
-  <link rel="icon" href="/truecare-logo.png" type="image/png" />
+  <link rel="icon" href="/truecare-logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
@@ -199,7 +199,7 @@
 <body>
   <main class="wrap">
     <div class="logo">
-      <img src="/truecare-logo.png" alt="TrueCare" height="48" />
+      <img src="/truecare-logo.svg" alt="TrueCare" height="48" />
     </div>
     <p class="brand" id="brand-label">Serena Health</p>
     <h1 id="use-case-title">Patient support in the health app</h1>
@@ -237,21 +237,6 @@
   <button type="button" class="plug-cta" id="open-plug">Chat with CX Agent</button>
 
   <script src="https://plug-platform.devrev.ai/static/plug.js"></script>
-  <script>
-    /* DevRev-recommended init — runs as soon as plug.js is ready */
-    (function () {
-      var PLUG_APP_ID = 'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
-      function boot() {
-        if (!window.plugSDK || !window.plugSDK.init) {
-          return setTimeout(boot, 50);
-        }
-        if (!window.plugSDK.isPlugInitialized) {
-          window.plugSDK.init({ app_id: PLUG_APP_ID, enable_session_recording: false });
-        }
-      }
-      boot();
-    })();
-  </script>
   <script>
     (function () {
       var PLUG_APP_ID = 'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
@@ -304,14 +289,18 @@
           );
           return Promise.resolve();
         }
-        if (initStarted && window.plugSDK && window.plugSDK.isPlugInitialized) {
+        if (initStarted || (window.plugSDK && window.plugSDK.isPlugInitialized)) {
           plugReady = true;
           return Promise.resolve();
         }
         initStarted = true;
         return waitForPlugSdk()
           .then(function (sdk) {
-            if (sdk.isPlugInitialized && sdk.shutdown) sdk.shutdown();
+            if (sdk.isPlugInitialized) {
+              plugReady = true;
+              bindPlugEvents(sdk);
+              return;
+            }
             sdk.init({ app_id: appId, enable_session_recording: false });
             bindPlugEvents(sdk);
             plugReady = true;
