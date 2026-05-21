@@ -1,13 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="TrueCare">
-  <g transform="translate(26,26)">
-    <circle cx="0" cy="-10" r="5" fill="#E8A020"/>
-    <path d="M0 -4 C-14 4 -14 14 0 18 C14 14 14 4 0 -4 Z" fill="#E8A020"/>
-    <circle cx="-12" cy="8" r="5" fill="#5B9BD5"/>
-    <path d="M-12 14 C-22 18 -18 24 -6 22 C-4 14 -8 12 -12 14 Z" fill="#5B9BD5"/>
-    <circle cx="12" cy="8" r="5" fill="#5CB85C"/>
-    <path d="M12 14 C22 18 18 24 6 22 C4 14 8 12 12 14 Z" fill="#5CB85C"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" role="img" aria-label="TrueCare">
+  <defs>
+    <style>
+      .wordmark { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+    </style>
+  </defs>
+  <!-- Icon: three interlocking figures -->
+  <g transform="translate(28,28)">
+    <!-- Top figure (peach) -->
+    <circle cx="0" cy="-11" r="4.5" fill="#F19C65"/>
+    <path fill="#F19C65" d="M0 -6.5c-10 5-10 14 0 17.5 10-3.5 10-12.5 0-17.5z"/>
+    <!-- Bottom-left figure (blue) -->
+    <circle cx="-10.5" cy="7.5" r="4.5" fill="#70A1D7"/>
+    <path fill="#70A1D7" d="M-10.5 12c-9 4.5-7.5 11.5 1.5 10.5 1.5-7-3-9.5-1.5-10.5z"/>
+    <!-- Bottom-right figure (gold) -->
+    <circle cx="10.5" cy="7.5" r="4.5" fill="#F9CF6E"/>
+    <path fill="#F9CF6E" d="M10.5 12c9 4.5 7.5 11.5-1.5 10.5-1.5-7 3-9.5 1.5-10.5z"/>
   </g>
-  <text x="58" y="35" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.02em">
-    <tspan fill="#5B9BD5">True</tspan><tspan fill="#5CB85C">Care</tspan>
+  <!-- Wordmark -->
+  <text x="58" y="37" class="wordmark">
+    <tspan fill="#70A1D7">True</tspan><tspan fill="#77B255">Care</tspan>
   </text>
 </svg>
