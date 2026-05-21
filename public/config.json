@@ -10,14 +10,14 @@
   },
   "howItWorks": "Use the PluG launcher in the bottom-right corner (DevRev widget).",
   "revInfo": {
-    "user_ref": "patient@serenahealth.demo",
-    "account_ref": "serenahealth.demo",
-    "workspace_ref": "serena-health-app",
-    "email": "patient@serenahealth.demo",
-    "display_name": "Serena Health Demo Patient",
-    "account_display_name": "Serena Health",
-    "workspace_display_name": "Serena Health App",
-    "domains": ["serenahealth.demo"]
+    "user_ref": "adam@demo.com",
+    "account_ref": "demo.com",
+    "workspace_ref": "truecare-cx",
+    "email": "adam@demo.com",
+    "display_name": "Adam",
+    "account_display_name": "Demo",
+    "workspace_display_name": "TrueCare CX Agent",
+    "domains": ["demo.com"]
   },
   "kbArticles": [
     "Connecting your blood pressure monitor via Bluetooth",
