@@ -1,12 +1,18 @@
 const AUTH_TOKENS_URL = 'https://api.devrev.ai/auth-tokens.create';
 
+function sanitizeAppId(id) {
+  if (!id || typeof id !== 'string') return '';
+  // Strip common copy-paste corruption from Plug Unique App ID
+  return id.split('xlxendsDvRv')[0].trim();
+}
+
 export function getPlugAppId() {
-  return (
+  const raw =
     process.env.DEVREV_APP_ID ||
     process.env.PLUG_WIDGET_APP_ID ||
     process.env.DEVREV_PLUG_APP_ID ||
-    ''
-  );
+    '';
+  return sanitizeAppId(raw);
 }
 
 function getPlugAat() {

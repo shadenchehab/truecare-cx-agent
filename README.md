@@ -5,6 +5,10 @@ Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev Plu
 - **GitHub:** [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
 - **Production:** https://truecare-cx.vercel.app
 
+## PluG not showing?
+
+See **[docs/PLUG_SETUP.md](docs/PLUG_SETUP.md)** — step-by-step checklist (env vars, redeploy, verify API, anonymous mode).
+
 ## Deploy on Vercel (truecare-cx project)
 
 1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project (not healthcare-app).

@@ -160,6 +160,24 @@
 
     footer a { color: var(--blue); text-decoration: none; }
 
+    .plug-cta {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 9999;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 100px;
+      background: var(--green);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(119, 178, 85, 0.45);
+    }
+    .plug-cta:hover { filter: brightness(1.05); }
+
     .plug-status {
       display: none;
       margin-bottom: 20px;
@@ -216,9 +234,11 @@
     </footer>
   </main>
 
+  <button type="button" class="plug-cta" id="open-plug" hidden>Chat with CX Agent</button>
+
+  <script src="https://plug-platform.devrev.ai/static/plug.js"></script>
   <script>
     (function () {
-      var PLUG_SCRIPT = 'https://plug-platform.devrev.ai/static/plug.js';
       var plugReady = false;
       var plugWidgetReady = false;
       var initStarted = false;
@@ -232,25 +252,15 @@
         el.className = 'plug-status visible' + (isError ? ' error' : '');
       }
 
-      function loadPlugScript() {
+      function waitForPlugSdk() {
         return new Promise(function (resolve, reject) {
-          if (window.plugSDK && window.plugSDK.init) {
-            resolve(window.plugSDK);
-            return;
-          }
-          var s = document.createElement('script');
-          s.src = PLUG_SCRIPT;
-          s.async = true;
-          s.onload = function () {
-            var n = 0;
-            (function wait() {
-              if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
-              if (++n > 80) return reject(new Error('plugSDK timeout'));
-              setTimeout(wait, 100);
-            })();
-          };
-          s.onerror = function () { reject(new Error('plug.js failed')); };
-          document.head.appendChild(s);
+          if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
+          var n = 0;
+          (function tick() {
+            if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
+            if (++n > 100) return reject(new Error('plugSDK not available — check plug.js loaded'));
+            setTimeout(tick, 100);
+          })();
         });
       }
 
@@ -260,6 +270,9 @@
         sdk.onEvent(function (payload) {
           if (payload && payload.type === 'ON_PLUG_WIDGET_READY') {
             plugWidgetReady = true;
+            var btn = document.getElementById('open-plug');
+            if (btn) btn.hidden = false;
+            sdk.toggleWidget(true);
             if (pendingMessage) {
               var m = pendingMessage;
               pendingMessage = null;
@@ -269,10 +282,10 @@
         });
       }
 
-      function initPlug(appId, sessionToken) {
+      function initPlug(appId) {
         if (!appId) {
           showPlugStatus(
-            'PluG is not configured. Set DEVREV_APP_ID in Vercel, or plugAppId in config.json.',
+            'PluG not configured. Set DEVREV_APP_ID on Vercel (truecare-cx), redeploy, then see docs/PLUG_SETUP.md.',
             true
           );
           return Promise.resolve();
@@ -282,19 +295,16 @@
           return Promise.resolve();
         }
         initStarted = true;
-        return loadPlugScript()
+        return waitForPlugSdk()
           .then(function (sdk) {
             if (sdk.isPlugInitialized && sdk.shutdown) sdk.shutdown();
-            var opts = { app_id: appId, enable_session_recording: false };
-            if (sessionToken) opts.session_token = sessionToken;
-            sdk.init(opts);
+            sdk.init({ app_id: appId, enable_session_recording: false });
             bindPlugEvents(sdk);
             plugReady = true;
-            showPlugStatus('', false);
             document.getElementById('plug-status').className = 'plug-status';
           })
           .catch(function (err) {
-            showPlugStatus('PluG failed to load: ' + (err.message || 'unknown error'), true);
+            showPlugStatus('PluG failed: ' + (err.message || 'unknown') + ' — see docs/PLUG_SETUP.md', true);
             throw err;
           });
       }
@@ -343,17 +353,14 @@
         .then(function (config) {
           siteConfig = config;
           render(config);
-          return Promise.all([
-            fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; }),
-            fetch('/api/devrev/session').then(function (r) { return r.ok ? r.json() : {}; })
-          ]);
+          return fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; });
         })
-        .then(function (results) {
-          var cfg = results[0];
-          var session = results[1];
+        .then(function (cfg) {
           var appId = cfg.app_id || cfg.widgetAppId || (siteConfig && siteConfig.plugAppId);
-          var token = session && session.access_token;
-          return initPlug(appId, token);
+          document.getElementById('open-plug').onclick = function () {
+            openPlug(siteConfig && siteConfig.useCase ? siteConfig.useCase.example : null);
+          };
+          return initPlug(appId);
         })
         .catch(function (err) {
           document.getElementById('use-case-summary').textContent =
