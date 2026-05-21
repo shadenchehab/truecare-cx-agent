@@ -111,66 +111,17 @@ body {
 .page {
   position: relative;
   z-index: 1;
-  max-width: 1320px;
+  max-width: 720px;
   margin: 0;
-  padding: 48px 56px 120px 64px;
+  margin-right: auto;
+  padding: 48px 48px 120px 64px;
   text-align: left;
   pointer-events: auto;
 }
 
-.page-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 720px) minmax(280px, 1fr);
-  gap: 32px 48px;
-  align-items: start;
-}
-
-.page-content {
-  min-width: 0;
-}
-
-.page-hero {
-  position: sticky;
-  top: 48px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding-top: 8px;
-}
-
-.page-hero img {
-  width: 100%;
-  max-width: min(520px, 42vw);
-  height: auto;
-  display: block;
-  object-fit: contain;
-}
-
-@media (max-width: 1024px) {
-  .page {
-    padding: 40px 32px 120px 40px;
-  }
-
-  .page-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .page-hero {
-    position: static;
-    justify-content: center;
-    order: -1;
-    padding-top: 0;
-  }
-
-  .page-hero img {
-    max-width: min(480px, 100%);
-  }
-}
-
 @media (max-width: 640px) {
   .page {
-    padding: 32px 24px 120px;
+    padding: 40px 24px 120px;
   }
 }
 

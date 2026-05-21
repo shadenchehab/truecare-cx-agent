@@ -13,50 +13,35 @@
 </head>
 <body>
   <main class="page">
-    <div class="page-grid">
-      <div class="page-content">
-        <div class="logo">
-          <img src="/truecare-logo.png" alt="TrueCare" width="200" height="auto"
-            onerror="this.onerror=null;this.src='/truecare-logo.svg';" />
-        </div>
-        <p class="brand">TrueCare</p>
-        <h1>Patient support in the health app</h1>
-        <p class="plug-status" id="plug-status" role="status"></p>
-        <p class="lead">
+    <div class="logo">
+      <img src="/truecare-logo.png" alt="TrueCare" width="200" height="auto"
+        onerror="this.onerror=null;this.src='/truecare-logo.svg';" />
+    </div>
+    <p class="brand">TrueCare</p>
+    <h1>Patient support in the health app</h1>
+    <p class="plug-status" id="plug-status" role="status"></p>
+    <p class="lead">
+      A CX Agent answers common questions from patients directly in the TrueCare app — device setup,
+      connectivity, and everyday how-tos — without waiting on a support call.
+    </p>
+
+    <section>
+      <h2>Use case</h2>
+      <div class="card">
+        <p>
           A CX Agent answers common questions from patients directly in the TrueCare app — device setup,
           connectivity, and everyday how-tos — without waiting on a support call.
         </p>
-
-        <section>
-          <h2>Use case</h2>
-          <div class="card">
-            <p>
-              A CX Agent answers common questions from patients directly in the TrueCare app — device setup,
-              connectivity, and everyday how-tos — without waiting on a support call.
-            </p>
-            <div class="meta-row">
-              <span class="pill pill-accent">CX Agent</span>
-              <span class="pill pill-secondary">Users: Health app users (patients)</span>
-            </div>
-            <button type="button" class="example" id="example-question" aria-label="Open chat with example question">
-              How do I connect my blood pressure monitor using Bluetooth?
-            </button>
-            <p class="hint">Click the chat widget in the bottom right to try it out.</p>
-          </div>
-        </section>
+        <div class="meta-row">
+          <span class="pill pill-accent">CX Agent</span>
+          <span class="pill pill-secondary">Users: Health app users (patients)</span>
+        </div>
+        <button type="button" class="example" id="example-question" aria-label="Open chat with example question">
+          How do I connect my blood pressure monitor using Bluetooth?
+        </button>
+        <p class="hint">Click the chat widget in the bottom right to try it out.</p>
       </div>
-
-      <aside class="page-hero" aria-label="Customer support team">
-        <img
-          src="/hero-support.png"
-          alt="Support agents with headsets helping customers"
-          width="560"
-          height="auto"
-          loading="eager"
-          decoding="async"
-        />
-      </aside>
-    </div>
+    </section>
   </main>
 
   <script>
