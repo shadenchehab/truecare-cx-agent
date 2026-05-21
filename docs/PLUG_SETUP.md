@@ -58,17 +58,27 @@ Open the URL `vercel dev` prints (not raw port 8080).
 3. Open DevTools → **Console** — no `plugSDK` / `init` errors.
 4. Click the example question — widget should open with text prefilled.
 
-## 6. Troubleshooting
+## 6. Allow your site in DevRev Plug settings (critical)
+
+In **DevRev** → **Plug** → your widget → **Allowed domains** (or similar), add:
+
+- `truecare-cx.vercel.app`
+- `localhost` (for `vercel dev`)
+
+Without this, `plug.js` loads but **no launcher appears** on your URL.
+
+## 7. Troubleshooting
 
 | Symptom | Fix |
 |---------|-----|
-| No bubble at all | `app_id` null → set `DEVREV_APP_ID`, redeploy |
+| No bubble at all | Add domain to Plug allowed list; verify `/api/devrev/config` shows `configured: true` |
 | Bubble but blank white panel | Remove `DEVREV_AAT` or fix expired AAT; use anonymous mode |
 | Works locally, not on Vercel | Env vars on wrong project; redeploy without cache |
-| `configured: false` in `/api/devrev/config` | Env not set or wrong Vercel project linked |
+| `configured: false` in `/api/devrev/config` | Pull latest `main` (API now has built-in fallback app id) |
+| Green button but chat empty | Domain not allowlisted in DevRev Plug |
 | ESM warning in build | `package.json` must include `"type": "module"` |
 
-## 7. Minimal integration pattern (copy-paste)
+## 8. Minimal integration pattern (copy-paste)
 
 ```html
 <script src="https://plug-platform.devrev.ai/static/plug.js"></script>
@@ -93,7 +103,7 @@ Open the URL `vercel dev` prints (not raw port 8080).
 
 **Do not** pass `session_token` until anonymous mode works.
 
-## 8. Deploy without CLI
+## 9. Deploy without CLI
 
 ```bash
 git push https://github.com/shadenchehab/truecare-cx.git main:main
