@@ -1,11 +1,5 @@
-node_modules/
-frontend/dist/
-.env
-.env.*
-!.env.example
-!frontend/.env.example
-frontend/.env.local
 .DS_Store
+.env
+.env.local
 .vercel
-*.log
-npm-debug.log*
+node_modules

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serena Health — CX Agent Demo</title>
+  <link rel="icon" href="/truecare-logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #5B9BD5;
+      --green: #5CB85C;
+      --orange: #E8A020;
+      --blue-light: #eef6fc;
+      --green-light: #eef8ec;
+      --cream: #f8fafb;
+      --white: #ffffff;
+      --text: #2D3436;
+      --text-muted: #636E72;
+      --border: rgba(45, 52, 54, 0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, var(--blue-light) 0%, var(--cream) 50%, var(--green-light) 100%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 120px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .logo { margin-bottom: 28px; }
+    .logo img { height: 44px; width: auto; display: block; }
+
+    .brand {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Fraunces', serif;
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.15;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    section { margin-bottom: 36px; }
+
+    section h2 {
+      font-family: 'Fraunces', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
+    }
+
+    .card p { color: var(--text-muted); font-size: 0.98rem; }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pill-blue { background: var(--blue-light); color: #2D5F8C; }
+    .pill-green { background: var(--green-light); color: #4a9e4a; }
+
+    .example {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--blue-light);
+      border-radius: 12px;
+      font-size: 0.92rem;
+      color: #2D5F8C;
+      font-style: italic;
+      border-left: 3px solid var(--blue);
+      cursor: pointer;
+    }
+
+    .example::before {
+      content: 'Example question — click to ask';
+      display: block;
+      font-style: normal;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .kb-list { list-style: none; }
+
+    .kb-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .kb-list li:last-child { border-bottom: none; }
+
+    .kb-list li::before {
+      content: '◦';
+      color: var(--green);
+      font-weight: 700;
+      margin-right: 10px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="logo">
+      <img src="/truecare-logo.svg" alt="TrueCare" height="44" />
+    </div>
+    <p class="brand" id="brand-label">Serena Health</p>
+    <h1 id="use-case-title">Patient support in the health app</h1>
+    <p class="lead" id="use-case-summary">Loading…</p>
+
+    <section>
+      <h2>Use case</h2>
+      <div class="card">
+        <p id="use-case-body"></p>
+        <div class="meta-row">
+          <span class="pill pill-blue" id="agent-label">CX Agent</span>
+          <span class="pill pill-green">Users: <span id="users-label">patients</span></span>
+        </div>
+        <blockquote class="example" id="example-question"></blockquote>
+        <p class="hint" id="how-it-works"></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>KB</h2>
+      <div class="card">
+        <p class="hint" style="margin-bottom: 14px;">
+          Articles indexed in the agent knowledge base for this demo:
+        </p>
+        <ul class="kb-list" id="kb-list"></ul>
+      </div>
+    </section>
+
+    <footer>
+      <p>Powered by <a href="https://devrev.ai" target="_blank" rel="noopener noreferrer">DevRev Computer</a> · PluG widget</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var PLUG_SCRIPT = 'https://plug-platform.devrev.ai/static/plug.js';
+      var plugReady = false;
+      var plugWidgetReady = false;
+      var initStarted = false;
+      var pendingMessage = null;
+
+      function loadPlugScript() {
+        return new Promise(function (resolve, reject) {
+          if (window.plugSDK && window.plugSDK.init) {
+            resolve(window.plugSDK);
+            return;
+          }
+          var s = document.createElement('script');
+          s.src = PLUG_SCRIPT;
+          s.async = true;
+          s.onload = function () {
+            var n = 0;
+            (function wait() {
+              if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
+              if (++n > 80) return reject(new Error('plugSDK timeout'));
+              setTimeout(wait, 100);
+            })();
+          };
+          s.onerror = function () { reject(new Error('plug.js failed')); };
+          document.head.appendChild(s);
+        });
+      }
+
+      function bindPlugEvents(sdk) {
+        if (!sdk.onEvent || sdk._bound) return;
+        sdk._bound = true;
+        sdk.onEvent(function (payload) {
+          if (payload && payload.type === 'ON_PLUG_WIDGET_READY') {
+            plugWidgetReady = true;
+            if (pendingMessage) {
+              var m = pendingMessage;
+              pendingMessage = null;
+              openPlug(m);
+            }
+          }
+        });
+      }
+
+      function initPlug(appId) {
+        if (!appId) return Promise.resolve();
+        if (initStarted && window.plugSDK && window.plugSDK.isPlugInitialized) {
+          plugReady = true;
+          return Promise.resolve();
+        }
+        initStarted = true;
+        return loadPlugScript().then(function (sdk) {
+          if (sdk.isPlugInitialized && sdk.shutdown) sdk.shutdown();
+          sdk.init({ app_id: appId, enable_session_recording: false });
+          bindPlugEvents(sdk);
+          plugReady = true;
+        });
+      }
+
+      function openPlug(msg) {
+        if (!plugReady || !window.plugSDK) return;
+        if (!plugWidgetReady) {
+          pendingMessage = msg || null;
+          window.plugSDK.toggleWidget(true);
+          return;
+        }
+        if (msg) {
+          window.plugSDK.toggleWidget(true, 'create_conversation', {
+            startConversationContent: msg
+          });
+        } else {
+          window.plugSDK.toggleWidget(true);
+        }
+      }
+
+      function render(config) {
+        document.title = config.customer + ' — CX Agent Demo';
+        document.getElementById('brand-label').textContent = config.customer;
+        document.getElementById('use-case-title').textContent = config.useCase.title;
+        document.getElementById('use-case-summary').textContent = config.useCase.summary;
+        document.getElementById('use-case-body').textContent = config.useCase.summary;
+        document.getElementById('example-question').textContent = config.useCase.example;
+        document.getElementById('how-it-works').textContent = config.howItWorks;
+        document.getElementById('agent-label').textContent = config.agentLabel;
+        document.getElementById('users-label').textContent = config.usersLabel;
+        document.getElementById('kb-list').innerHTML = (config.kbArticles || []).map(function (t) {
+          return '<li>' + t + '</li>';
+        }).join('');
+        if (config.useCase.example) {
+          document.getElementById('example-question').onclick = function () {
+            openPlug(config.useCase.example);
+          };
+        }
+      }
+
+      fetch('/config.json')
+        .then(function (r) { return r.json(); })
+        .then(function (config) {
+          render(config);
+          return fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; });
+        })
+        .then(function (cfg) {
+          var appId = cfg.app_id || cfg.widgetAppId;
+          return initPlug(appId);
+        })
+        .catch(function () {
+          document.getElementById('use-case-summary').textContent =
+            'Could not load configuration.';
+        });
+    })();
+  </script>
+</body>
+</html>

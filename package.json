@@ -1,17 +1,6 @@
 {
-  "name": "healthcare-app",
+  "name": "serena-health-cx-demo",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "description": "VitalLink - Patient Health Monitoring Dashboard",
-  "scripts": {
-    "build": "npm run build --prefix frontend",
-    "dev:api": "npm run dev --prefix backend",
-    "dev:web": "npm run dev --prefix frontend",
-    "start:api": "npm start --prefix backend"
-  },
-  "dependencies": {
-    "cors": "^2.8.5",
-    "express": "^4.18.2"
-  }
+  "description": "Serena Health CX Agent demo with DevRev PluG"
 }

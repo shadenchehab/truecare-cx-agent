@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" role="img" aria-label="TrueCare">
+  <g transform="translate(26,26)">
+    <circle cx="0" cy="-10" r="5" fill="#E8A020"/>
+    <path d="M0 -4 C-14 4 -14 14 0 18 C14 14 14 4 0 -4 Z" fill="#E8A020"/>
+    <circle cx="-12" cy="8" r="5" fill="#5B9BD5"/>
+    <path d="M-12 14 C-22 18 -18 24 -6 22 C-4 14 -8 12 -12 14 Z" fill="#5B9BD5"/>
+    <circle cx="12" cy="8" r="5" fill="#5CB85C"/>
+    <path d="M12 14 C22 18 18 24 6 22 C4 14 8 12 12 14 Z" fill="#5CB85C"/>
+  </g>
+  <text x="58" y="35" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.02em">
+    <tspan fill="#5B9BD5">True</tspan><tspan fill="#5CB85C">Care</tspan>
+  </text>
+</svg>
