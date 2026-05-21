@@ -289,12 +289,12 @@
             plugConfig.app_id || plugConfig.widgetAppId || siteConfig.plugAppId
           );
           if (!appId) {
-            showPlugStatus('Set DEVREV_APP_ID on Vercel and redeploy.', true);
+            showPlugStatus('Plug app id missing in api/lib/devrev.credentials.js', true);
             return;
           }
           if (!session.success || !session.access_token) {
             showPlugStatus(
-              session.error || 'Set DEVREV_AAT on Vercel (Plug Tokens). See docs/PLUG_SETUP.md.',
+              session.error || 'Set PLUG_AAT in api/lib/devrev.credentials.js. See docs/PLUG_SETUP.md.',
               true
             );
             return;

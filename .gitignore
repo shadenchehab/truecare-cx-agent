@@ -3,3 +3,6 @@
 .env.local
 .vercel
 node_modules
+
+# Optional: uncomment to keep AAT out of git (then set PLUG_* in devrev.credentials.js only locally)
+# api/lib/devrev.credentials.js

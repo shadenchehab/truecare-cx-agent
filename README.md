@@ -8,7 +8,8 @@ Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev Plu
 ```bash
 git clone https://github.com/shadenchehab/truecare-cx.git
 cd truecare-cx
-cp .env.example .env   # add DEVREV_APP_ID
+cp api/lib/devrev.credentials.example.js api/lib/devrev.credentials.js
+# edit PLUG_APP_ID and PLUG_AAT
 npx vercel dev
 ```
 
@@ -20,19 +21,19 @@ See **[docs/FRESH_VERCEL.md](docs/FRESH_VERCEL.md)** — recreate `truecare-cx` 
 
 See **[docs/PLUG_SETUP.md](docs/PLUG_SETUP.md)** — step-by-step checklist (env vars, redeploy, verify API, anonymous mode).
 
-## Vercel env vars
+## Credentials (in code, not Vercel env)
 
-Copy credentials into **`.env`** (gitignored), then import into Vercel: **[docs/VERCEL_ENV.md](docs/VERCEL_ENV.md)**.
+1. Copy `api/lib/devrev.credentials.example.js` → `api/lib/devrev.credentials.js`
+2. Paste **Plug App ID** and **AAT** from DevRev ([user identity](https://developer.devrev.ai/sdks/web/user-identity))
+3. Push to GitHub — no Vercel environment variables required
+
+Optional local `.env` is not used by the app anymore.
 
 ## Deploy on Vercel (truecare-cx project)
 
-1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project linked to this repo.
-2. **Settings → Environment Variables:**
-   - `DEVREV_APP_ID` — Plug Unique App ID (overrides `plugAppId` in `config.json`)
-   - `DEVREV_AAT` — Application Access Token (**required** — [user identity](https://developer.devrev.ai/sdks/web/user-identity))
-3. **Deployments** → latest → **⋯** → **Redeploy** (uncheck build cache if you changed env vars).
-
-Or push to GitHub `main` on `truecare-cx` — Vercel redeploys automatically.
+1. [vercel.com/new](https://vercel.com/new) → import **shadenchehab/truecare-cx**
+2. Ensure `api/lib/devrev.credentials.js` is committed with your values
+3. Push to `main` — Vercel redeploys automatically
 
 ## Local preview
 

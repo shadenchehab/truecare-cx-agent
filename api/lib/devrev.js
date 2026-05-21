@@ -1,11 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { PLUG_APP_ID, PLUG_AAT } from './devrev.credentials.js';
 
 const AUTH_TOKENS_URL = 'https://api.devrev.ai/auth-tokens.create';
-
-/** Default Plug app id for Serena Health demo (also in public/config.json). */
-export const DEFAULT_PLUG_APP_ID =
-  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
 
 function sanitizeAppId(id) {
   if (!id || typeof id !== 'string') return '';
@@ -34,17 +31,11 @@ function getPublicConfig() {
 
 export function getPlugAppId() {
   const cfg = getPublicConfig();
-  const raw =
-    process.env.DEVREV_APP_ID ||
-    process.env.PLUG_WIDGET_APP_ID ||
-    process.env.DEVREV_PLUG_APP_ID ||
-    cfg.plugAppId ||
-    '';
-  return sanitizeAppId(raw) || DEFAULT_PLUG_APP_ID;
+  return sanitizeAppId(PLUG_APP_ID || cfg.plugAppId || '');
 }
 
 function getPlugAat() {
-  return process.env.DEVREV_AAT || process.env.PLUG_AAT || '';
+  return PLUG_AAT || '';
 }
 
 /** rev_info for auth-tokens.create — https://developer.devrev.ai/sdks/web/user-identity */
@@ -52,22 +43,9 @@ export function buildRevInfo(overrides = {}) {
   const cfg = getPublicConfig();
   const demo = cfg.revInfo || {};
 
-  const userRef =
-    overrides.user_ref ||
-    process.env.DEVREV_USER_REF ||
-    demo.user_ref ||
-    'patient@serenahealth.demo';
-
-  const accountRef =
-    overrides.account_ref ||
-    process.env.DEVREV_ACCOUNT_REF ||
-    demo.account_ref ||
-    'serenahealth.demo';
-
-  const workspaceRef =
-    overrides.workspace_ref ||
-    process.env.DEVREV_WORKSPACE_REF ||
-    demo.workspace_ref;
+  const userRef = overrides.user_ref || demo.user_ref || 'patient@serenahealth.demo';
+  const accountRef = overrides.account_ref || demo.account_ref || 'serenahealth.demo';
+  const workspaceRef = overrides.workspace_ref || demo.workspace_ref;
 
   const revInfo = {
     user_ref: userRef,
@@ -75,9 +53,7 @@ export function buildRevInfo(overrides = {}) {
     user_traits: {
       email: overrides.email || demo.email || userRef,
       display_name:
-        overrides.display_name ||
-        demo.display_name ||
-        'Serena Health Demo Patient'
+        overrides.display_name || demo.display_name || 'Serena Health Demo Patient'
     },
     account_traits: {
       display_name: demo.account_display_name || 'Serena Health',
@@ -104,10 +80,7 @@ export async function createDevRevSession(overrides = {}) {
     return {
       ok: false,
       status: 503,
-      body: {
-        success: false,
-        error: 'Set DEVREV_APP_ID in Vercel environment variables.'
-      }
+      body: { success: false, error: 'Set PLUG_APP_ID in api/lib/devrev.credentials.js' }
     };
   }
 
@@ -117,8 +90,7 @@ export async function createDevRevSession(overrides = {}) {
       status: 503,
       body: {
         success: false,
-        error:
-          'Set DEVREV_AAT (Application Access Token from DevRev → Settings → Support → Plug Tokens). Session tokens must be created on the server.'
+        error: 'Set PLUG_AAT in api/lib/devrev.credentials.js (DevRev → Plug Tokens).'
       }
     };
   }

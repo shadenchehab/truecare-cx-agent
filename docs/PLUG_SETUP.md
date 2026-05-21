@@ -25,17 +25,18 @@ Trim corrupted app id suffix if DevRev pasted `xlxendsDvRv` after `==`.
 
 **Never put the AAT in HTML or client JavaScript.**
 
-## 2. Vercel env vars
+## 2. Credentials in code (no Vercel env vars)
 
-| Variable | Required | Notes |
-|----------|----------|--------|
-| `DEVREV_APP_ID` | Yes | Plug Unique App ID |
-| `DEVREV_AAT` | Yes | Application Access Token |
-| `DEVREV_USER_REF` | No | Default `patient@serenahealth.demo` |
-| `DEVREV_ACCOUNT_REF` | No | Default `serenahealth.demo` |
-| `DEVREV_WORKSPACE_REF` | No | Default `serena-health-app` |
+Edit **`api/lib/devrev.credentials.js`** (copy from `devrev.credentials.example.js`):
 
-Redeploy after changing env vars (uncheck build cache).
+```javascript
+export const PLUG_APP_ID = '...';  // trim xlxendsDvRv if present
+export const PLUG_AAT = '...';     // Plug Tokens — server only
+```
+
+Demo user/account/workspace: **`public/config.json`** → `revInfo`.
+
+Redeploy after changing credentials.
 
 Verify:
 
@@ -66,7 +67,7 @@ npx vercel dev
 
 | Symptom | Fix |
 |---------|-----|
-| Yellow error on page | Set `DEVREV_AAT`, redeploy |
+| Yellow error on page | Set `PLUG_AAT` in `devrev.credentials.js`, redeploy |
 | `/api/devrev/session` 401 | Regenerate AAT in Plug Tokens |
 | No PluG bubble | Add Vercel URL to Plug allowed domains |
 | Bad app id | Remove `xlxendsDvRv` from pasted id |
