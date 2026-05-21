@@ -246,6 +246,11 @@
       var pendingMessage = null;
       var siteConfig = null;
 
+      function sanitizeAppId(id) {
+        if (!id || typeof id !== 'string') return '';
+        return id.split('xlxendsDvRv')[0].trim();
+      }
+
       function showPlugStatus(msg, isError) {
         var el = document.getElementById('plug-status');
         if (!el) return;
@@ -281,7 +286,14 @@
         });
       }
 
+      function fetchSession() {
+        return fetch('/api/devrev/session')
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .catch(function () { return {}; });
+      }
+
       function initPlug(appId) {
+        appId = sanitizeAppId(appId);
         if (!appId) {
           showPlugStatus(
             'PluG not configured. Set DEVREV_APP_ID on Vercel (truecare-cx), redeploy, then see docs/PLUG_SETUP.md.',
@@ -301,10 +313,16 @@
               bindPlugEvents(sdk);
               return;
             }
-            sdk.init({ app_id: appId, enable_session_recording: false });
-            bindPlugEvents(sdk);
-            plugReady = true;
-            document.getElementById('plug-status').className = 'plug-status';
+            return fetchSession().then(function (session) {
+              var opts = { app_id: appId, enable_session_recording: false };
+              if (session && session.access_token) {
+                opts.session_token = session.access_token;
+              }
+              sdk.init(opts);
+              bindPlugEvents(sdk);
+              plugReady = true;
+              document.getElementById('plug-status').className = 'plug-status';
+            });
           })
           .catch(function (err) {
             showPlugStatus('PluG failed: ' + (err.message || 'unknown') + ' — see docs/PLUG_SETUP.md', true);
@@ -359,10 +377,11 @@
           return fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; });
         })
         .then(function (cfg) {
-          var appId =
+          var appId = sanitizeAppId(
             (cfg && (cfg.app_id || cfg.widgetAppId)) ||
             (siteConfig && siteConfig.plugAppId) ||
-            PLUG_APP_ID;
+            PLUG_APP_ID
+          );
           document.getElementById('open-plug').onclick = function () {
             openPlug(siteConfig && siteConfig.useCase ? siteConfig.useCase.example : null);
           };

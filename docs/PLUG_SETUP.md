@@ -8,7 +8,13 @@ Use this every time you wire PluG into a static/Vercel demo like **truecare-cx**
 2. Copy **Plug Unique App ID** (often starts with `DvRvSt…` or a `don:core:…` style id).
 3. Optional: create an **Application Access Token (AAT)** with session scope for authenticated users.
 
-**Common mistake:** App ID copied with extra characters at the end (e.g. `xlxendsDvRv`). Paste into a text editor and trim junk after the `==` if present.
+**Common mistake:** DevRev’s embed snippet often appends `xlxendsDvRv` to the app id:
+
+```text
+...UTCw==xlxendsDvRv   ← delete everything from xlxendsDvRv onward
+```
+
+Correct id ends at `==` only. This repo strips that suffix in `api/lib/devrev.js` and in the browser. **Never paste your AAT into HTML** — use `DEVREV_AAT` in Vercel and let `/api/devrev/session` create the session.
 
 ## 2. Vercel env vars (project: `truecare-cx`)
 
