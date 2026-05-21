@@ -2,5 +2,6 @@
   "name": "serena-health-cx-demo",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Serena Health CX Agent demo with DevRev PluG"
 }
