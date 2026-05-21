@@ -5,7 +5,7 @@ const AUTH_TOKENS_URL = 'https://api.devrev.ai/auth-tokens.create';
 
 /** Default Plug app id for Serena Health demo (also in public/config.json). */
 export const DEFAULT_PLUG_APP_ID =
-  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMWRqVTI2Z2RJSTpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDMtMDYgMTM6MzQ6NDQuNzM0MDQ4MDMzICswMDAwIFVUQw==';
+  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
 
 function sanitizeAppId(id) {
   if (!id || typeof id !== 'string') return '';

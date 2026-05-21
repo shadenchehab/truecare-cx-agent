@@ -9,6 +9,10 @@ Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev Plu
 
 See **[docs/PLUG_SETUP.md](docs/PLUG_SETUP.md)** — step-by-step checklist (env vars, redeploy, verify API, anonymous mode).
 
+## Vercel env vars
+
+Copy credentials into **`.env`** (gitignored), then import into Vercel: **[docs/VERCEL_ENV.md](docs/VERCEL_ENV.md)**.
+
 ## Deploy on Vercel (truecare-cx project)
 
 1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project (not healthcare-app).
