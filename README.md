@@ -2,8 +2,15 @@
 
 Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev PluG** widget. TrueCare logo and brand colors.
 
-- **GitHub:** [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
-- **Production:** https://truecare-cx.vercel.app
+**Repository:** [github.com/shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)  
+**Production:** https://truecare-cx.vercel.app
+
+```bash
+git clone https://github.com/shadenchehab/truecare-cx.git
+cd truecare-cx
+cp .env.example .env   # add DEVREV_APP_ID
+npx vercel dev
+```
 
 ## Fresh Vercel project?
 
@@ -19,7 +26,7 @@ Copy credentials into **`.env`** (gitignored), then import into Vercel: **[docs/
 
 ## Deploy on Vercel (truecare-cx project)
 
-1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project (not healthcare-app).
+1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project linked to this repo.
 2. **Settings → Environment Variables:**
    - `DEVREV_APP_ID` — Plug Unique App ID (overrides `plugAppId` in `config.json`)
    - `DEVREV_AAT` — Application Access Token (optional)

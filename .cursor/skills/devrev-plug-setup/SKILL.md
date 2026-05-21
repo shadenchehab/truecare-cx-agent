@@ -12,7 +12,7 @@ Follow `docs/PLUG_SETUP.md` in the repo. Summary for agents:
 
 ## Checklist
 
-1. **App ID** — `DEVREV_APP_ID` in Vercel project **truecare-cx** (not healthcare-app). Trim corrupted suffixes on paste.
+1. **App ID** — `DEVREV_APP_ID` in Vercel project **truecare-cx** (repo: `shadenchehab/truecare-cx`). Trim corrupted suffixes on paste.
 2. **Redeploy** without build cache after env changes.
 3. **Verify API:** `GET /api/devrev/config` → `configured: true`, `app_id` set.
 4. **Allowed domains** — DevRev → Settings → Support → Plug → add `truecare-cx.vercel.app` and `localhost`.

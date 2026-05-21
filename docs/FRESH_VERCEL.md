@@ -6,15 +6,15 @@ Use this after deleting the old Vercel project.
 
 Repo: **https://github.com/shadenchehab/truecare-cx**
 
-From your machine (this folder):
+Clone or use your existing checkout of this repo:
 
 ```bash
-cd /Users/shadenchehab/healthcare-app
-git remote set-url origin https://github.com/shadenchehab/truecare-cx.git
-git push -u origin main
+git clone https://github.com/shadenchehab/truecare-cx.git
+cd truecare-cx
+git push -u origin main   # when you have new commits
 ```
 
-If `truecare-cx` is empty, the first push creates `main`. If the remote already has history, pull or merge first.
+`origin` should be `https://github.com/shadenchehab/truecare-cx.git`.
 
 ## 2. Create a new Vercel project
 
