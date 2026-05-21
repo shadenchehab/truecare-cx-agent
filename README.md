@@ -1,24 +1,44 @@
-# Serena Health — CX Agent Demo
+# TrueCare CX Demo
 
-Minimal demo page: **use case**, **KB articles**, and **DevRev PluG** widget. TrueCare logo and brand colors.
+Minimal demo page for **Serena Health**: use case, KB articles, and **DevRev PluG** widget. TrueCare logo and brand colors.
 
-## Deploy to Vercel
+- **GitHub:** [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
+- **Production:** https://truecare-cx.vercel.app
 
-1. Push to [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
-2. In Vercel → **Settings → Environment Variables** (required for production):
+## Deploy on Vercel (truecare-cx project)
+
+1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project (not healthcare-app).
+2. **Settings → Environment Variables:**
    - `DEVREV_APP_ID` — Plug Unique App ID (overrides `plugAppId` in `config.json`)
-   - `DEVREV_AAT` — Application Access Token (optional; enables authenticated sessions)
-3. Redeploy after saving env vars.
+   - `DEVREV_AAT` — Application Access Token (optional)
+3. **Deployments** → latest → **⋯** → **Redeploy** (uncheck build cache if you changed env vars).
 
-The demo also ships with `plugAppId` in `public/config.json` so the widget can load before env vars are set.
+Or push to GitHub `main` on `truecare-cx` — Vercel redeploys automatically.
 
 ## Local preview
+
+From this repo folder:
 
 ```bash
 npx vercel dev
 ```
 
-Or static only (no PluG API):
+Link the CLI to the right project (first time only):
+
+```bash
+npx vercel login
+npx vercel link
+```
+
+When prompted, choose the **truecare-cx** Vercel project.
+
+Deploy from CLI:
+
+```bash
+npx vercel --prod
+```
+
+Static only (no PluG API — widget needs `/api`):
 
 ```bash
 cd public && python3 -m http.server 8080
@@ -36,4 +56,5 @@ api/
   lib/devrev.js   # PluG credentials (server-side)
   devrev/         # /api/devrev/config + /api/devrev/session
 vercel.json
+package.json      # "type": "module" for ESM API routes
 ```

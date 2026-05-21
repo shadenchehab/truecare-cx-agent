@@ -1,7 +1,7 @@
 {
-  "name": "serena-health-cx-demo",
+  "name": "truecare-cx",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Serena Health CX Agent demo with DevRev PluG"
+  "description": "TrueCare CX Agent demo with DevRev PluG (Serena Health)"
 }
