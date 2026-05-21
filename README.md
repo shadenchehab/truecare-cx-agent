@@ -4,11 +4,13 @@ Minimal demo page: **use case**, **KB articles**, and **DevRev PluG** widget. Tr
 
 ## Deploy to Vercel
 
-1. Push to [shadenchehab/healthcare_app](https://github.com/shadenchehab/healthcare_app)
-2. In Vercel → **Settings → Environment Variables**:
-   - `DEVREV_APP_ID` — Plug Unique App ID
-   - `DEVREV_AAT` — Application Access Token (optional; anonymous mode works with app ID only)
-3. Deploy → `https://healthcare-app-navy.vercel.app` (or your project URL)
+1. Push to [shadenchehab/truecare-cx](https://github.com/shadenchehab/truecare-cx)
+2. In Vercel → **Settings → Environment Variables** (required for production):
+   - `DEVREV_APP_ID` — Plug Unique App ID (overrides `plugAppId` in `config.json`)
+   - `DEVREV_AAT` — Application Access Token (optional; enables authenticated sessions)
+3. Redeploy after saving env vars.
+
+The demo also ships with `plugAppId` in `public/config.json` so the widget can load before env vars are set.
 
 ## Local preview
 
