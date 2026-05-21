@@ -1,9 +1,36 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 const AUTH_TOKENS_URL = 'https://api.devrev.ai/auth-tokens.create';
+
+/** Default Plug app id for Serena Health demo (also in public/config.json). */
+export const DEFAULT_PLUG_APP_ID =
+  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMWRqVTI2Z2RJSTpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDMtMDYgMTM6MzQ6NDQuNzM0MDQ4MDMzICswMDAwIFVUQw==';
 
 function sanitizeAppId(id) {
   if (!id || typeof id !== 'string') return '';
-  // Strip common copy-paste corruption from Plug Unique App ID
   return id.split('xlxendsDvRv')[0].trim();
+}
+
+let cachedConfigAppId = null;
+
+function getConfigPlugAppId() {
+  if (cachedConfigAppId !== null) return cachedConfigAppId;
+  const paths = [
+    join(process.cwd(), 'public', 'config.json'),
+    join(process.cwd(), 'config.json')
+  ];
+  for (const p of paths) {
+    try {
+      const cfg = JSON.parse(readFileSync(p, 'utf8'));
+      cachedConfigAppId = sanitizeAppId(cfg.plugAppId || '');
+      return cachedConfigAppId;
+    } catch {
+      /* try next path */
+    }
+  }
+  cachedConfigAppId = '';
+  return '';
 }
 
 export function getPlugAppId() {
@@ -12,7 +39,11 @@ export function getPlugAppId() {
     process.env.PLUG_WIDGET_APP_ID ||
     process.env.DEVREV_PLUG_APP_ID ||
     '';
-  return sanitizeAppId(raw);
+  return (
+    sanitizeAppId(raw) ||
+    getConfigPlugAppId() ||
+    DEFAULT_PLUG_APP_ID
+  );
 }
 
 function getPlugAat() {
