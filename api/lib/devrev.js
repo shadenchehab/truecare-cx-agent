@@ -60,7 +60,7 @@ export async function createDevRevSession(overrides = {}) {
       status: 503,
       body: {
         success: false,
-        error: 'Set DEVREV_APP_ID (or PLUG_WIDGET_APP_ID) in Vercel environment variables.'
+        error: 'Set DEVREV_APP_ID in Vercel environment variables.'
       }
     };
   }

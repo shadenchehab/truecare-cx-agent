@@ -26,13 +26,12 @@ npx vercel env add DEVREV_AAT production
 
 Paste values when prompted.
 
-## Variables in `.env`
+## Variables in `.env` (only 2)
 
 | Name | Purpose |
 |------|---------|
-| `DEVREV_APP_ID` | Plug Unique App ID (Chat ID from DevRev) |
-| `PLUG_WIDGET_APP_ID` | Same as above (alias) |
-| `DEVREV_AAT` | Application Access Token for sessions |
+| `DEVREV_APP_ID` | Plug Unique App ID (Chat ID from DevRev) — **required** |
+| `DEVREV_AAT` | Application Access Token — **optional** (for logged-in sessions) |
 
 ## Verify after redeploy
 
