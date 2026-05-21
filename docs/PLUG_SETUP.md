@@ -21,7 +21,7 @@ window.plugSDK.init({
 1. **Plug Unique App ID** — DevRev → Settings → Plug.
 2. **Application Access Token (AAT)** — DevRev → **Settings → Support → Plug Tokens** → New token.
 
-Trim corrupted app id suffix if DevRev pasted `xlxendsDvRv` after `==`.
+Use the **full** Unique App ID from Plug settings (including `xlxendsDvRv` when DevRev shows it). Trimming that suffix causes `rev-users.identify` **400** (`invalid setting id`).
 
 **Never put the AAT in HTML or client JavaScript.**
 
@@ -30,7 +30,7 @@ Trim corrupted app id suffix if DevRev pasted `xlxendsDvRv` after `==`.
 Edit **`api/lib/devrev.credentials.js`** (copy from `devrev.credentials.example.js`):
 
 ```javascript
-export const PLUG_APP_ID = '...';  // trim xlxendsDvRv if present
+export const PLUG_APP_ID = '...';  // full widgetAppId from DevRev (keep xlxendsDvRv if present)
 export const PLUG_AAT = '...';     // Plug Tokens — server only
 ```
 
@@ -45,12 +45,19 @@ curl -s https://truecare-cx.vercel.app/api/devrev/session
 # expect: "success": true and "access_token": "..."
 ```
 
-## 3. Allowed domains
+## 3. Allowed domains (why playground works but TrueCare may not)
 
-DevRev → Plug → **Allowed domains**:
+The [playground-template](https://github.com/Dario-Soria-devrev/playground-template) on `playground-template-nine.vercel.app` uses **its own** `widgetAppId` per customer JSON — each Plug app has a **separate** allowed-domain list in DevRev.
+
+TrueCare uses **your** Plug app (`1LLQGJVlrr` org). You must add **your** deploy URLs to **that** Plug setting — not copy playground’s domains.
+
+DevRev → Plug → **Allowed domains** (for your TrueCare App ID):
 
 - `truecare-cx.vercel.app`
-- `localhost`
+- `localhost`, `localhost:3456`, `http://localhost:3456`
+- Any Netlify/custom domain you deploy to
+
+Playground pattern: `init({ app_id: widgetAppId })` from `config.json` only — no session API required for the launcher. Session (`/api/devrev/session`) is optional for `adam@demo.com`.
 
 ## 4. Demo user (`rev_info`)
 
@@ -70,4 +77,4 @@ npx vercel dev
 | Yellow error on page | Set `PLUG_AAT` in `devrev.credentials.js`, redeploy |
 | `/api/devrev/session` 401 | Regenerate AAT in Plug Tokens |
 | No PluG bubble | Add Vercel URL to Plug allowed domains |
-| Bad app id | Remove `xlxendsDvRv` from pasted id |
+| `rev-users.identify` 400 | Use full `widgetAppId` (with `xlxendsDvRv`); do not strip the suffix |

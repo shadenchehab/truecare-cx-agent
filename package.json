@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "TrueCare CX Agent demo with DevRev PluG (Serena Health)",
+  "description": "TrueCare CX Agent demo with DevRev PluG",
   "repository": {
     "type": "git",
     "url": "https://github.com/shadenchehab/truecare-cx.git"
   },
-  "homepage": "https://truecare-cx.vercel.app"
+  "homepage": "https://truecare-cx.vercel.app",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "test:session": "node scripts/test-plug-session.mjs"
+  }
 }

@@ -3,6 +3,6 @@
 // https://developer.devrev.ai/sdks/web/user-identity
 
 export const PLUG_APP_ID =
-  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
+  'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==xlxendsDvRv';
 
 export const PLUG_AAT = 'your_application_access_token_from_plug_tokens';

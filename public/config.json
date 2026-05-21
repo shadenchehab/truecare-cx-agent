@@ -1,14 +1,15 @@
 {
-  "plugAppId": "DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==",
-  "customer": "Serena Health",
+  "widgetAppId": "DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==xlxendsDvRv",
+  "plugAppId": "DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==xlxendsDvRv",
+  "customer": "TrueCare",
   "agentLabel": "CX Agent",
   "usersLabel": "Health app users (patients)",
   "useCase": {
     "title": "Patient support in the health app",
-    "summary": "A CX Agent answers common questions from patients directly in the Serena Health app — device setup, connectivity, and everyday how-tos — without waiting on a support call.",
+    "summary": "A CX Agent answers common questions from patients directly in the TrueCare app — device setup, connectivity, and everyday how-tos — without waiting on a support call.",
     "example": "How do I connect my blood pressure monitor using Bluetooth?"
   },
-  "howItWorks": "Use the PluG launcher in the bottom-right corner (DevRev widget).",
+  "howItWorks": "Click the chat widget in the bottom right to try it out.",
   "revInfo": {
     "user_ref": "adam@demo.com",
     "account_ref": "demo.com",
@@ -21,7 +22,7 @@
   },
   "kbArticles": [
     "Connecting your blood pressure monitor via Bluetooth",
-    "Pairing a pulse oximeter with the Serena Health app",
+    "Pairing a pulse oximeter with the TrueCare app",
     "Troubleshooting device sync and offline readings",
     "Taking your first blood pressure reading at home"
   ]

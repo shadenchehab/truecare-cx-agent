@@ -3,306 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Serena Health — CX Agent Demo</title>
+  <title>TrueCare — CX Agent Demo</title>
   <link rel="icon" href="/truecare-logo.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --blue: #70A1D7;
-      --green: #77B255;
-      --orange: #F19C65;
-      --gold: #F9CF6E;
-      --blue-light: #eef5fb;
-      --green-light: #f0f7ed;
-      --cream: #f8fafb;
-      --white: #ffffff;
-      --text: #2D3436;
-      --text-muted: #636E72;
-      --border: rgba(45, 52, 54, 0.08);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(160deg, var(--blue-light) 0%, var(--cream) 50%, var(--green-light) 100%);
-      color: var(--text);
-      line-height: 1.65;
-      min-height: 100vh;
-    }
-
-    .wrap {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 48px 24px 120px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .logo { margin-bottom: 28px; }
-    .logo img { height: 48px; width: auto; display: block; }
-
-    .brand {
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--blue);
-      margin-bottom: 16px;
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2rem, 5vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      line-height: 1.15;
-    }
-
-    .lead {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 40px;
-    }
-
-    section { margin-bottom: 36px; }
-
-    section h2 {
-      font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.04);
-    }
-
-    .card p { color: var(--text-muted); font-size: 0.98rem; }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .pill {
-      padding: 6px 14px;
-      border-radius: 100px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .pill-blue { background: var(--blue-light); color: #3d6f9e; }
-    .pill-green { background: var(--green-light); color: #4d7a3a; }
-
-    .example {
-      margin-top: 16px;
-      padding: 14px 18px;
-      background: var(--blue-light);
-      border-radius: 12px;
-      font-size: 0.92rem;
-      color: #3d6f9e;
-      font-style: italic;
-      border-left: 3px solid var(--blue);
-    }
-
-    .example::before {
-      content: 'Example question';
-      display: block;
-      font-style: normal;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .hint {
-      margin-top: 14px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .kb-list { list-style: none; }
-
-    .kb-list li {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-
-    .kb-list li:last-child { border-bottom: none; }
-
-    .kb-list li::before {
-      content: '◦';
-      color: var(--green);
-      font-weight: 700;
-      margin-right: 10px;
-    }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    footer a { color: var(--blue); text-decoration: none; }
-
-    .plug-status {
-      display: none;
-      margin-bottom: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      background: #fff8e6;
-      border: 1px solid #f0d78c;
-      color: #6b5200;
-    }
-    .plug-status.visible { display: block; }
-    .plug-status.error {
-      background: #fdeeee;
-      border-color: #f5b4b4;
-      color: #8b2e2e;
-    }
-  </style>
+  <link rel="stylesheet" href="/computer-ui.css" />
+  <script
+    src="https://plug-platform.devrev.ai/static/plug.js"
+    type="text/javascript"
+  ></script>
 </head>
 <body>
-  <main class="wrap">
-    <div class="logo">
-      <img src="/truecare-logo.svg" alt="TrueCare" height="48" />
-    </div>
-    <p class="brand" id="brand-label">Serena Health</p>
-    <h1 id="use-case-title">Patient support in the health app</h1>
-    <p class="plug-status" id="plug-status" role="status"></p>
-    <p class="lead" id="use-case-summary">Loading…</p>
-
-    <section>
-      <h2>Use case</h2>
-      <div class="card">
-        <p id="use-case-body"></p>
-        <div class="meta-row">
-          <span class="pill pill-blue" id="agent-label">CX Agent</span>
-          <span class="pill pill-green">Users: <span id="users-label">patients</span></span>
+  <main class="page">
+    <div class="page-grid">
+      <div class="page-content">
+        <div class="logo">
+          <img src="/truecare-logo.png" alt="TrueCare" width="200" height="auto"
+            onerror="this.onerror=null;this.src='/truecare-logo.svg';" />
         </div>
-        <blockquote class="example" id="example-question"></blockquote>
-        <p class="hint" id="how-it-works"></p>
-      </div>
-    </section>
-
-    <section>
-      <h2>KB</h2>
-      <div class="card">
-        <p class="hint" style="margin-bottom: 14px;">
-          Articles indexed in the agent knowledge base for this demo:
+        <p class="brand">TrueCare</p>
+        <h1>Patient support in the health app</h1>
+        <p class="plug-status" id="plug-status" role="status"></p>
+        <p class="lead">
+          A CX Agent answers common questions from patients directly in the TrueCare app — device setup,
+          connectivity, and everyday how-tos — without waiting on a support call.
         </p>
-        <ul class="kb-list" id="kb-list"></ul>
-      </div>
-    </section>
 
-    <footer>
-      <p>Powered by <a href="https://devrev.ai" target="_blank" rel="noopener noreferrer">DevRev Computer</a> · PluG widget</p>
-    </footer>
+        <section>
+          <h2>Use case</h2>
+          <div class="card">
+            <p>
+              A CX Agent answers common questions from patients directly in the TrueCare app — device setup,
+              connectivity, and everyday how-tos — without waiting on a support call.
+            </p>
+            <div class="meta-row">
+              <span class="pill pill-accent">CX Agent</span>
+              <span class="pill pill-secondary">Users: Health app users (patients)</span>
+            </div>
+            <button type="button" class="example" id="example-question" aria-label="Open chat with example question">
+              How do I connect my blood pressure monitor using Bluetooth?
+            </button>
+            <p class="hint">Click the chat widget in the bottom right to try it out.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="page-hero" aria-label="Customer support team">
+        <img
+          src="/hero-support.png"
+          alt="Support agents with headsets helping customers"
+          width="560"
+          height="auto"
+          loading="eager"
+          decoding="async"
+        />
+      </aside>
+    </div>
   </main>
 
-  <!-- PluG: https://developer.devrev.ai/sdks/web/user-identity -->
-  <script src="https://plug-platform.devrev.ai/static/plug.js"></script>
   <script>
     (function () {
-      function sanitizeAppId(id) {
-        if (!id || typeof id !== 'string') return '';
-        return id.split('xlxendsDvRv')[0].trim();
-      }
+      var EXAMPLE =
+        'How do I connect my blood pressure monitor using Bluetooth?';
 
-      function showPlugStatus(msg, isError) {
+      function showError(msg) {
         var el = document.getElementById('plug-status');
-        if (!el) return;
         el.textContent = msg;
-        el.className = 'plug-status visible' + (isError ? ' error' : '');
+        el.className = 'plug-status visible error';
       }
 
-      function waitForPlugSdk() {
-        return new Promise(function (resolve, reject) {
-          if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
-          var n = 0;
-          (function tick() {
-            if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
-            if (++n > 100) return reject(new Error('plugSDK not available'));
-            setTimeout(tick, 100);
-          })();
-        });
-      }
+      function initPlug(appId) {
+        if (!window.plugSDK || !window.plugSDK.init) {
+          showError('plugSDK not loaded. Check ad blocker or allowed domains for ' + location.host);
+          return;
+        }
 
-      function startPlug(appId, sessionToken) {
-        return waitForPlugSdk().then(function (sdk) {
-          if (window.plugSDK.isPlugInitialized && sdk.shutdown) {
-            sdk.shutdown();
-          }
-          sdk.init({
-            app_id: appId,
-            session_token: sessionToken
+        window.plugSDK.init({ app_id: appId });
+
+        if (typeof window.plugSDK.onEvent === 'function') {
+          window.plugSDK.onEvent(function (payload) {
+            if (payload && payload.type === 'ON_PLUG_WIDGET_READY') {
+              document.getElementById('plug-status').className = 'plug-status';
+            }
           });
+        } else {
           document.getElementById('plug-status').className = 'plug-status';
+        }
+
+        document.getElementById('example-question').addEventListener('click', function () {
+          if (window.plugSDK.isPlugInitialized && window.plugSDK.toggleWidget) {
+            window.plugSDK.toggleWidget(true, 'create_conversation', {
+              startConversationContent: EXAMPLE
+            });
+          }
         });
       }
 
-      function renderPage(config) {
-        document.title = config.customer + ' — CX Agent Demo';
-        document.getElementById('brand-label').textContent = config.customer;
-        document.getElementById('use-case-title').textContent = config.useCase.title;
-        document.getElementById('use-case-summary').textContent = config.useCase.summary;
-        document.getElementById('use-case-body').textContent = config.useCase.summary;
-        document.getElementById('example-question').textContent = config.useCase.example;
-        document.getElementById('how-it-works').textContent = config.howItWorks;
-        document.getElementById('agent-label').textContent = config.agentLabel;
-        document.getElementById('users-label').textContent = config.usersLabel;
-        document.getElementById('kb-list').innerHTML = (config.kbArticles || []).map(function (t) {
-          return '<li>' + t + '</li>';
-        }).join('');
+      function waitForPlugSdk(appId) {
+        if (window.plugSDK && window.plugSDK.init) {
+          initPlug(appId);
+          return;
+        }
+        var n = 0;
+        var t = setInterval(function () {
+          if (window.plugSDK && window.plugSDK.init) {
+            clearInterval(t);
+            initPlug(appId);
+          } else if (++n > 120) {
+            clearInterval(t);
+            showError('plug.js did not load.');
+          }
+        }, 50);
       }
 
-      Promise.all([
-        fetch('/config.json').then(function (r) {
-          if (!r.ok) throw new Error('config.json ' + r.status);
+      fetch('/config.json')
+        .then(function (r) {
+          if (!r.ok) throw new Error('config.json missing');
           return r.json();
-        }),
-        fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; }),
-        fetch('/api/devrev/session').then(function (r) { return r.json(); })
-      ])
-        .then(function (results) {
-          var siteConfig = results[0];
-          var plugConfig = results[1];
-          var session = results[2];
-          renderPage(siteConfig);
-
-          var appId = sanitizeAppId(
-            plugConfig.app_id || plugConfig.widgetAppId || siteConfig.plugAppId
-          );
+        })
+        .then(function (config) {
+          var appId = (config.widgetAppId || config.plugAppId || '').trim();
           if (!appId) {
-            showPlugStatus('Plug app id missing in api/lib/devrev.credentials.js', true);
+            showError('widgetAppId missing in config.json');
             return;
           }
-          if (!session.success || !session.access_token) {
-            showPlugStatus(
-              session.error || 'Set PLUG_AAT in api/lib/devrev.credentials.js. See docs/PLUG_SETUP.md.',
-              true
-            );
-            return;
-          }
-          return startPlug(appId, session.access_token);
+          waitForPlugSdk(appId);
         })
         .catch(function (err) {
-          showPlugStatus('PluG failed: ' + (err.message || 'unknown'), true);
+          showError('Setup failed: ' + err.message);
         });
     })();
   </script>
