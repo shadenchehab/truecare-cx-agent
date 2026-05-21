@@ -8,7 +8,17 @@
     "summary": "A CX Agent answers common questions from patients directly in the Serena Health app — device setup, connectivity, and everyday how-tos — without waiting on a support call.",
     "example": "How do I connect my blood pressure monitor using Bluetooth?"
   },
-  "howItWorks": "Click the chat widget in the bottom right to try it out.",
+  "howItWorks": "Use the PluG launcher in the bottom-right corner (DevRev widget).",
+  "revInfo": {
+    "user_ref": "patient@serenahealth.demo",
+    "account_ref": "serenahealth.demo",
+    "workspace_ref": "serena-health-app",
+    "email": "patient@serenahealth.demo",
+    "display_name": "Serena Health Demo Patient",
+    "account_display_name": "Serena Health",
+    "workspace_display_name": "Serena Health App",
+    "domains": ["serenahealth.demo"]
+  },
   "kbArticles": [
     "Connecting your blood pressure monitor via Bluetooth",
     "Pairing a pulse oximeter with the Serena Health app",

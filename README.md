@@ -29,7 +29,7 @@ Copy credentials into **`.env`** (gitignored), then import into Vercel: **[docs/
 1. In [Vercel Dashboard](https://vercel.com/dashboard), open the **truecare-cx** project linked to this repo.
 2. **Settings → Environment Variables:**
    - `DEVREV_APP_ID` — Plug Unique App ID (overrides `plugAppId` in `config.json`)
-   - `DEVREV_AAT` — Application Access Token (optional)
+   - `DEVREV_AAT` — Application Access Token (**required** — [user identity](https://developer.devrev.ai/sdks/web/user-identity))
 3. **Deployments** → latest → **⋯** → **Redeploy** (uncheck build cache if you changed env vars).
 
 Or push to GitHub `main` on `truecare-cx` — Vercel redeploys automatically.

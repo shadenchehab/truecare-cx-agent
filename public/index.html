@@ -113,11 +113,10 @@
       color: #3d6f9e;
       font-style: italic;
       border-left: 3px solid var(--blue);
-      cursor: pointer;
     }
 
     .example::before {
-      content: 'Example question — click to ask';
+      content: 'Example question';
       display: block;
       font-style: normal;
       font-size: 0.68rem;
@@ -159,24 +158,6 @@
     }
 
     footer a { color: var(--blue); text-decoration: none; }
-
-    .plug-cta {
-      position: fixed;
-      right: 24px;
-      bottom: 24px;
-      z-index: 9999;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 100px;
-      background: var(--green);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 20px rgba(119, 178, 85, 0.45);
-    }
-    .plug-cta:hover { filter: brightness(1.05); }
 
     .plug-status {
       display: none;
@@ -234,18 +215,10 @@
     </footer>
   </main>
 
-  <button type="button" class="plug-cta" id="open-plug">Chat with CX Agent</button>
-
+  <!-- PluG: https://developer.devrev.ai/sdks/web/user-identity -->
   <script src="https://plug-platform.devrev.ai/static/plug.js"></script>
   <script>
     (function () {
-      var PLUG_APP_ID = 'DvRvStPZG9uOmNvcmU6ZHZydi11cy0xOmRldm8vMUxMUUdKVmxycjpwbHVnX3NldHRpbmcvMV9ffHxfXzIwMjYtMDEtMDcgMTY6Mzg6MzUuMjQ5MjU2NDgzICswMDAwIFVUQw==';
-      var plugReady = false;
-      var plugWidgetReady = false;
-      var initStarted = false;
-      var pendingMessage = null;
-      var siteConfig = null;
-
       function sanitizeAppId(id) {
         if (!id || typeof id !== 'string') return '';
         return id.split('xlxendsDvRv')[0].trim();
@@ -264,89 +237,26 @@
           var n = 0;
           (function tick() {
             if (window.plugSDK && window.plugSDK.init) return resolve(window.plugSDK);
-            if (++n > 100) return reject(new Error('plugSDK not available — check plug.js loaded'));
+            if (++n > 100) return reject(new Error('plugSDK not available'));
             setTimeout(tick, 100);
           })();
         });
       }
 
-      function bindPlugEvents(sdk) {
-        if (!sdk.onEvent || sdk._bound) return;
-        sdk._bound = true;
-        sdk.onEvent(function (payload) {
-          if (payload && payload.type === 'ON_PLUG_WIDGET_READY') {
-            plugWidgetReady = true;
-            sdk.toggleWidget(true);
-            if (pendingMessage) {
-              var m = pendingMessage;
-              pendingMessage = null;
-              openPlug(m);
-            }
+      function startPlug(appId, sessionToken) {
+        return waitForPlugSdk().then(function (sdk) {
+          if (window.plugSDK.isPlugInitialized && sdk.shutdown) {
+            sdk.shutdown();
           }
+          sdk.init({
+            app_id: appId,
+            session_token: sessionToken
+          });
+          document.getElementById('plug-status').className = 'plug-status';
         });
       }
 
-      function fetchSession() {
-        return fetch('/api/devrev/session')
-          .then(function (r) { return r.ok ? r.json() : {}; })
-          .catch(function () { return {}; });
-      }
-
-      function initPlug(appId) {
-        appId = sanitizeAppId(appId);
-        if (!appId) {
-          showPlugStatus(
-            'PluG not configured. Set DEVREV_APP_ID on Vercel (truecare-cx), redeploy, then see docs/PLUG_SETUP.md.',
-            true
-          );
-          return Promise.resolve();
-        }
-        if (initStarted || (window.plugSDK && window.plugSDK.isPlugInitialized)) {
-          plugReady = true;
-          return Promise.resolve();
-        }
-        initStarted = true;
-        return waitForPlugSdk()
-          .then(function (sdk) {
-            if (sdk.isPlugInitialized) {
-              plugReady = true;
-              bindPlugEvents(sdk);
-              return;
-            }
-            return fetchSession().then(function (session) {
-              var opts = { app_id: appId, enable_session_recording: false };
-              if (session && session.access_token) {
-                opts.session_token = session.access_token;
-              }
-              sdk.init(opts);
-              bindPlugEvents(sdk);
-              plugReady = true;
-              document.getElementById('plug-status').className = 'plug-status';
-            });
-          })
-          .catch(function (err) {
-            showPlugStatus('PluG failed: ' + (err.message || 'unknown') + ' — see docs/PLUG_SETUP.md', true);
-            throw err;
-          });
-      }
-
-      function openPlug(msg) {
-        if (!plugReady || !window.plugSDK) return;
-        if (!plugWidgetReady) {
-          pendingMessage = msg || null;
-          window.plugSDK.toggleWidget(true);
-          return;
-        }
-        if (msg) {
-          window.plugSDK.toggleWidget(true, 'create_conversation', {
-            startConversationContent: msg
-          });
-        } else {
-          window.plugSDK.toggleWidget(true);
-        }
-      }
-
-      function render(config) {
+      function renderPage(config) {
         document.title = config.customer + ' — CX Agent Demo';
         document.getElementById('brand-label').textContent = config.customer;
         document.getElementById('use-case-title').textContent = config.useCase.title;
@@ -359,41 +269,40 @@
         document.getElementById('kb-list').innerHTML = (config.kbArticles || []).map(function (t) {
           return '<li>' + t + '</li>';
         }).join('');
-        if (config.useCase.example) {
-          document.getElementById('example-question').onclick = function () {
-            openPlug(config.useCase.example);
-          };
-        }
       }
 
-      fetch('/config.json')
-        .then(function (r) {
+      Promise.all([
+        fetch('/config.json').then(function (r) {
           if (!r.ok) throw new Error('config.json ' + r.status);
           return r.json();
-        })
-        .then(function (config) {
-          siteConfig = config;
-          render(config);
-          return fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; });
-        })
-        .then(function (cfg) {
+        }),
+        fetch('/api/devrev/config').then(function (r) { return r.ok ? r.json() : {}; }),
+        fetch('/api/devrev/session').then(function (r) { return r.json(); })
+      ])
+        .then(function (results) {
+          var siteConfig = results[0];
+          var plugConfig = results[1];
+          var session = results[2];
+          renderPage(siteConfig);
+
           var appId = sanitizeAppId(
-            (cfg && (cfg.app_id || cfg.widgetAppId)) ||
-            (siteConfig && siteConfig.plugAppId) ||
-            PLUG_APP_ID
+            plugConfig.app_id || plugConfig.widgetAppId || siteConfig.plugAppId
           );
-          document.getElementById('open-plug').onclick = function () {
-            openPlug(siteConfig && siteConfig.useCase ? siteConfig.useCase.example : null);
-          };
-          return initPlug(appId);
+          if (!appId) {
+            showPlugStatus('Set DEVREV_APP_ID on Vercel and redeploy.', true);
+            return;
+          }
+          if (!session.success || !session.access_token) {
+            showPlugStatus(
+              session.error || 'Set DEVREV_AAT on Vercel (Plug Tokens). See docs/PLUG_SETUP.md.',
+              true
+            );
+            return;
+          }
+          return startPlug(appId, session.access_token);
         })
         .catch(function (err) {
-          showPlugStatus(
-            (err && err.message) ? err.message : 'Page config error — starting PluG anyway.',
-            true
-          );
-          document.getElementById('open-plug').onclick = function () { openPlug(null); };
-          return initPlug(PLUG_APP_ID);
+          showPlugStatus('PluG failed: ' + (err.message || 'unknown'), true);
         });
     })();
   </script>

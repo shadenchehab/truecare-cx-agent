@@ -26,12 +26,15 @@ npx vercel env add DEVREV_AAT production
 
 Paste values when prompted.
 
-## Variables in `.env` (only 2)
+## Variables in `.env`
 
 | Name | Purpose |
 |------|---------|
-| `DEVREV_APP_ID` | Plug Unique App ID (Chat ID from DevRev) — **required** |
-| `DEVREV_AAT` | Application Access Token — **optional** (for logged-in sessions) |
+| `DEVREV_APP_ID` | Plug Unique App ID — **required** |
+| `DEVREV_AAT` | Application Access Token (Plug Tokens) — **required** |
+| `DEVREV_USER_REF` | Optional demo user for `auth-tokens.create` |
+| `DEVREV_ACCOUNT_REF` | Optional demo account |
+| `DEVREV_WORKSPACE_REF` | Optional demo workspace |
 
 ## Verify after redeploy
 
@@ -40,7 +43,7 @@ curl -s https://truecare-cx.vercel.app/api/devrev/config
 # "configured": true
 
 curl -s https://truecare-cx.vercel.app/api/devrev/session
-# "success": true
+# "success": true and "access_token" present
 ```
 
 ## Security
